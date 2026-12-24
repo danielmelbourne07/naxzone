@@ -1,0 +1,34 @@
+#nax-login span {max-width: min(200px,54vw); text-overflow:ellipsis; overflow:hidden; white-space:nowrap}
+#nax-login.signed {color:#91edff}
+#account-button.signed {position:relative}
+#account-button.signed::after {content:"";position:absolute;right:7px;top:8px;width:8px;height:8px;background:#59e9ff;box-shadow:0 0 8px #36c4f8;border-radius:50%}
+#nax-auth {
+  width:min(432px,calc(100vw - 26px)); max-height:90dvh;
+  background:radial-gradient(ellipse at 100% 0,#24142c,transparent 38%),#0c0c0f;
+  color:white; border:1px solid #48484c; border-radius:24px; padding:clamp(20px,5vw,32px);
+  box-shadow:0 24px 100px #000c; letter-spacing:-.025em;
+}
+#nax-auth::backdrop {background:#000b;backdrop-filter:blur(12px)}
+#nax-auth header {display:flex; justify-content:space-between; align-items:center;margin:-10px -10px 12px 0}
+#nax-auth header strong {font-size:23px; font-weight:800; letter-spacing:-1px}
+#nax-auth header strong::after {content:"";display:block;height:2px;background:var(--line);margin-top:3px}
+#nax-auth h2 {font-size:clamp(25px,6vw,32px);margin:0;letter-spacing:-.05em}
+#nax-auth .icon {font-size:28px; font-weight:400}
+#nax-auth p {font-size:14px; color:#c9c7ce; margin-top:9px;line-height:1.5;overflow-wrap:anywhere}
+#nax-auth label, #nax-auth legend {font-size:14px; font-weight:600}
+#nax-auth label {display:block;margin-top:17px}
+#nax-auth input:not([type=radio]) {display:block;width:100%;margin-top:7px;border-radius:10px;background:#18181b; border:1px solid #64646b; min-height:46px;padding:10px 12px; font-size:16px; font-weight:450}
+#nax-auth fieldset {border:0; padding:0; margin:18px 0 0}
+#nax-auth legend {padding:0}
+#nax-auth fieldset div {display:flex; gap:7px;justify-content:space-between}
+#nax-auth fieldset label {cursor:pointer; margin-top:10px; position:relative; flex:1}
+#nax-auth fieldset input {opacity:0;position:absolute;inset:0;cursor:pointer;margin:0;width:100%;height:100%}
+#nax-auth fieldset span {display:grid;place-items:center;background:#1b1b20;border-radius:14px; font-size:26px; height:48px; border:1px solid #333}
+#nax-auth input:checked + span {background:#13303a;border-color:#71e4ff}
+#nax-auth input:focus-visible + span {outline:2px solid white; outline-offset:2px}
+#nax-auth .pill {width:100%;font-size:17px;letter-spacing:-.03em;margin:19px 0 4px}
+#nax-auth .option {width:100%;font-size:14px;min-height:42px; color:#b1ecff;font-weight:600}
+#nax-auth .option:hover {text-decoration:underline}
+#nax-auth p[role=alert] {color:#ffb7c3}
+#nax-auth p:empty {display:none}
+#nax-auth .forgot {width:auto;display:block;text-align:right;margin:6px 0 -10px auto}
