@@ -221,6 +221,8 @@ body.play{--head:clamp(48px,9dvh,94px);--foot:0px;--edge:max(2.5vw,env(safe-area
 #reticle[data-zone] .sight g:first-child{stroke-width:4.5}
 #reticle[data-zone] .ring{stroke:var(--zone);stroke-width:2.2}
 #reticle[data-zone=green] .ring{stroke-width:2.7}
+#reticle.stopped .sight{visibility:hidden}
+#reticle.stopped #releaseTick{filter:drop-shadow(0 0 2px var(--zone))}
 #power[data-zone=green]{color:#49ed95}
 #power[data-zone=yellow]{color:#ffd64d}
 #power[data-zone=red]{color:#ff636d}
@@ -257,9 +259,10 @@ body.play{--head:clamp(48px,9dvh,94px);--foot:0px;--edge:max(2.5vw,env(safe-area
 #instruction{font-size:clamp(14px,1.12vw,21px);color:#d6e4ff;margin:5px 0 .8em;line-height:1.25}
 .controls{display:grid;grid-template-columns:minmax(0,1fr) 44%;grid-template-rows:auto auto;gap:4px var(--step)}
 #power{font-size:clamp(13px,1.08vw,20px)}
-#meter{height:14px;border-radius:4px;background:linear-gradient(90deg,var(--red) 0 21%,var(--yellow) 21% 42%,var(--green) 42% 58%,var(--yellow) 58% 79%,var(--red) 79% 100%);position:relative;margin:4px 0}
+#meter{height:14px;border-radius:4px;background:linear-gradient(90deg,var(--bands));position:relative;margin:4px 0}
 #bar{position:absolute;outline:1.5px solid #051021;height:155%;width:4px;top:50%;left:0;translate:-50% -50%;background:white;box-shadow:0 0 4px black;border-radius:3px}
 #throw{grid-column:2;grid-row:1/3;touch-action:none;min-height:clamp(44px,6.8dvh,85px);font-size:clamp(18px,1.7vw,32px);-webkit-touch-callout:none}
+body:not(.ai-turn) #throw:disabled{background:#1a304d;color:var(--soft);box-shadow:none;border:1px solid #92aacf59;cursor:default}
 #call{position:absolute;left:50%;top:calc(var(--height) + var(--size)*.31);transform:translateX(-50%) skew(-7deg);font:normal clamp(25px,3.3vw,66px)/1.2 Anton;text-transform:uppercase;white-space:nowrap;color:#040a15;background:var(--lime);padding:.18em .52em;box-shadow:0 5px 30px #0009;pointer-events:none;border-radius:5px;max-width:90vw;overflow:hidden;text-overflow:ellipsis;z-index:2}
 #call:empty{display:none}
 #call:not(:empty){animation:pop .22s ease-out}
@@ -938,7 +941,7 @@ function pairing(){
  box('pair','Controller verbinden',(gamepadsAvailable()?'':'<p><b>Dieser Browser gibt keine Controller frei.</b> Öffne das Spiel direkt in einem aktuellen Browser über HTTPS. Touch und Tastatur funktionieren weiterhin.</p>')+'<p>Verbinde beide Gamepads per Bluetooth oder USB mit diesem Gerät. Drücke zuerst auf dem ersten, dann auf dem zweiten Controller <b>A (Xbox) oder × (PlayStation)</b>.</p>'+[0,1].map(i=>'<div class="flex option"><strong>'+esc(names[i]||'Spieler '+(i+1))+'</strong><div class="status" style="--c:'+colors[shades[i]]+'" data-status="'+i+'"></div></div>').join('')+'<p>Beide spielen auf demselben Bildschirm. Das Spiel erkennt Standard-Gamepads, die dein Browser unterstützt.</p><div class="stack">'+btn('close','Fertig','primary')+btn('unlink','Zuordnung lösen')+'</div>');
 }
 function help(){
- box('help','Steuerung','<p><b>Controller</b><br>Linker Stick zum Zielen, LT / L2 für Feinkorrekturen. Halte ✕ (PlayStation) oder A (Xbox) und lass im grünen Bereich los. Alternativ den rechten Stick zurückziehen und nach vorne schnippen.</p><p><b>Timing</b><br>Der weiße Strich läuft beim Halten über den Farbbogen am Fadenkreuz. Halte den Punkt auf deinem Ziel und lass los, sobald der Ring grün wird. Gelb weicht leicht ab, Rot deutlich. Links von Grün trifft der Pfeil tiefer, rechts davon höher.</p><p><b>Touch & Maus</b><br>Auf die Scheibe tippen oder ziehen. „Wurf halten“ drücken und bei Grün loslassen. Du kannst währenddessen weiter zielen.</p><p><b>Tastatur</b><br>Mit Pfeiltasten oder WASD zielen. Umschalt verfeinert das Ziel. Leertaste halten und im grünen Bereich loslassen.</p><p><b>Nahansicht</b> über die Lupe, Y / Dreieck am Controller oder die Taste Z.</p><p><b>Pause</b> über die Menütaste am Controller oder Esc. Beim Ausbullen beginnt, wer näher an der Mitte ist. Bei Double Out muss der letzte Pfeil ein Doppel oder das innere Bull treffen.</p><div class="stack">'+btn('close','Verstanden','primary')+'</div>');
+ box('help','Steuerung','<p><b>Controller</b><br>Linker Stick zum Zielen, LT / L2 für Feinkorrekturen. Bei Grün einmal A (Xbox) oder ✕ (PlayStation) drücken. Alternativ den rechten Stick zurückziehen und bei Grün nach vorne schnippen.</p><p><b>Timing</b><br>Das Fadenkreuz bleibt da, wo du hinzielst. Der weiße Pfeil läuft automatisch. Ein Druck stoppt ihn und wirft den Dart. Bei Grün triffst du genau den Zielpunkt, bei Gelb weichst du leicht ab, bei Rot deutlich. Links von Grün trifft der Dart tiefer, rechts davon höher.</p><p><b>Touch & Maus</b><br>Zum Zielen die Scheibe antippen oder darüber ziehen. Bei Grün einmal auf „Werfen“ tippen.</p><p><b>Tastatur</b><br>Mit Pfeiltasten oder WASD zielen. Umschalt verfeinert das Ziel. Bei Grün die Leertaste drücken.</p><p><b>Nahansicht</b> über die Lupe, Y / Dreieck am Controller oder die Taste Z.</p><p><b>Pause</b> über die Menütaste am Controller oder Esc. Beim Ausbullen beginnt, wer näher an der Mitte ist. Bei Double Out muss der letzte Pfeil ein Doppel oder das innere Bull treffen.</p><div class="stack">'+btn('close','Verstanden','primary')+'</div>');
 }
 function statistics(){
  page('stats');
@@ -1130,17 +1133,16 @@ const nylon=['#030407','#181921','#464651','#2b2a31','#101017','#060609','#15161
 function drawDart(d,u){
  const c=pen,rest=u===1,held=u===0,age=rest?Math.max(0,game.clock-d.landed):0;
  const color=paints[d.color]||paints['#ff595e'];
- const wind=held&&game.charge?Math.min(1,(game.clock-game.charge.t)/240):0;
  const armX=14+d.x*.14,armY=93+d.y*.028;
  const z=2370*(1-u),f=4600,scale=f/(f-z);
  const x=scale*(armX*(1-u)+d.x*u),y=scale*(armY*(1-u)+d.y*u-201*u*(1-u));
  const wobble=pref.motion?Math.sin(age*.067)*Math.exp(-age/85):0;
- const orientation=held ? .91+.06*wind-.1*d.x/170:(d.angle+.073*wobble)+1.62*(1-u);
+ const orientation=held ? .91-.1*d.x/170:(d.angle+.073*wobble)+1.62*(1-u);
  const tilt=.43+.038*(1-u)+.012*wobble;
  const spin=.48+d.index*.27+(u-1)*2.7;
  const depth=Math.sqrt(1-tilt*tilt);
  const factor=t=>(f-z)/(f-z-depth*t),len=t=>t*tilt*factor(t);
- c.save();c.translate(x,y+wind*7);c.rotate(orientation);c.scale(scale,scale);
+ c.save();c.translate(x,y);c.rotate(orientation);c.scale(scale,scale);
  function path(pts,fill,border=null,width=.2){
   c.beginPath();c.moveTo(pts[0][0],pts[0][1]);
   for(let j=1;j<pts.length;j++)c.lineTo(pts[j][0],pts[j][1]);
@@ -1198,22 +1200,23 @@ function drawDart(d,u){
 
 let pen;
 const sweepMs=900; // One pass from the left edge to the right edge.
-const perfect=[.42,.58], fair=[.21,.79];
+const perfect=[.45,.55], fair=[.21,.79];
+const edges=[0,fair[0],perfect[0],perfect[1],fair[1],1];
+// The pointer, both scales and the actual throw share the same cutoffs.
+const bands=edges.slice(1).map((end,i)=>({start:edges[i],end,zone:grade((edges[i]+end)/2)}));
+const track=bands.map(({start,end,zone})=>'var(--'+zone+') '+(100*start)+'% '+(100*end)+'%').join(',');
 const arcAngle=v=>(v-.5)*144;
-// Use the scoring boundaries to draw the five sectors of the moving sight.
 function timingArc(){
  const pt=v=>{
   const angle=arcAngle(v)*Math.PI/180;
   return [39*Math.sin(angle),-39*Math.cos(angle)].join(' ');
  };
  const path=(from,to)=>'M'+pt(from)+' A39 39 0 0 1 '+pt(to);
- const edges=[0,fair[0],perfect[0],perfect[1],fair[1],1];
  return `<svg id="releaseArc" viewBox="-50 -50 100 100" fill="none">
    <path d="${path(0,1)}" stroke="#040c19" stroke-width="13" stroke-linecap="round"/>
-   ${edges.slice(1).map((end,i)=>'<path d="'+path(edges[i],end)+'" stroke="var(--'+grade((edges[i]+end)/2)+')" stroke-width="8"/>').join('')}
-   <g id="releaseTick" stroke-linecap="round">
-    <path d="M0 -31V-47" stroke="#030b17" stroke-width="6.5"/>
-    <path d="M0 -31V-47" stroke="#fff" stroke-width="3.5"/>
+   ${bands.map(({start,end,zone})=>'<path d="'+path(start,end)+'" stroke="var(--'+zone+')" stroke-width="8"/>').join('')}
+   <g id="releaseTick" stroke-linejoin="round">
+    <path d="M-1.8 -47H1.8V-35H5.6L0 -27L-5.6 -35H-1.8Z" fill="#fff" stroke="#020b18" stroke-width="3" paint-order="stroke"/>
    </g>
   </svg>`;
 }
@@ -1282,8 +1285,8 @@ function start(mode,ai=false,cupMatch=false){
   <div class="side right">
    <div id="info"></div>
    <div class="controls"><div class="label" id="power">Timing</div>
-    <div id="meter"><div id="bar"></div></div>
-    <button id="throw" class="primary">Wurf halten</button>
+    <div id="meter" style="--bands:${track}"><div id="bar"></div></div>
+    <button id="throw" class="primary">Werfen</button>
    </div>
   </div>
   <div id="call" role="status"></div>`;
@@ -1291,14 +1294,21 @@ function start(mode,ai=false,cupMatch=false){
  document.body.classList.toggle('closeup',!!pref.zoom);
  document.body.classList.toggle('moving',!!pref.motion);
  pen=$('flight').getContext('2d');pen.setTransform(2.4,0,0,2.4,960,960);
- bindPointer();newVisit(0);mixArena();
+ bindPointer();newVisit(0);measureSight();draw();mixArena();
  sightSize.observe($('table'));sightSize.observe($('scores'));sightSize.observe(app);
  document.querySelector('.stage').addEventListener('animationend',measureSight,{once:true});
 }
 function resetAim(){
- game.aim={x:(Math.random()-.5)*65,y:-48+Math.random()*36};
- game.fine=false;game.charge=null;game.pull=null;
- game.plan=owner().bot?planOpponent(game):null;
+ // Each player owns their aim, including across visits. Only explicit input
+ // moves a human's target. Opponents steer a separate point.
+ const p=owner();
+ if(!p.aim)p.aim={x:0,y:-36};
+ game.aim=p.aim;
+ game.fine=false;game.pull=null;
+ game.plan=p.bot?planOpponent(game):null;
+ game.sweepStart=game.clock;
+ game.lastPose=null;
+ aiming=null;
  resetMeter();
 }
 function newVisit(i){
@@ -1328,35 +1338,29 @@ function refresh(){
  const tip=bull?(p.bot?'Bull':'Ziel aufs Bull'):route?route.join(' › '):'Pfeil '+Math.min(3,g.visit.length+1)+' / 3';
  const pads=slots[g.turn]!==null;
  const botHint=p.bot?esc(p.name.split(' ')[0])+(g.wait?' hat geworfen.':' zielt auf '+g.plan.target+'.'):'';
- $('throw').disabled=!!p.bot;
+ $('throw').disabled=!!(p.bot||g.flight||g.wait);
  document.body.classList.toggle('ai-turn',!!p.bot);
  $('info').innerHTML=`<div class="meta"><span class="label">${title}</span><span id="tip">${tip}</span></div>
    <h3 id="turnname" style="--c:${p.color}">${esc(p.name)}</h3>
-   <div id="instruction" aria-live="polite">${p.bot?botHint:pads?'✕ / A halten. Bei grünem Zielring loslassen.':'Loslassen, wenn der Zielring grün wird.'}</div>`;
+   <div id="instruction" aria-live="polite">${p.bot?botHint:pads?'Bei Grün A / ✕ drücken.':'Bei Grün auf „Werfen“ tippen.'}</div>`;
  $('power').setAttribute('aria-live','polite');
  document.body.style.setProperty('--active',p.color);
 }
 function cursor(){
  const {x,y}=game.aim;
- if(owner().bot)return {x,y};
- // A continuous motion in board millimetres, independent of input and frame rate.
- // Keep the player's steering point separate so the drift never accumulates.
- const t=game.clock/1000;
- return {
-  x:x+5.2*Math.sin(3.6*t)+1.6*Math.sin(6.1*t+.9),
-  y:y+5.4*Math.sin(4.4*t+.75)+1.5*Math.sin(2.65*t)
- };
+ return {x,y};
 }
 function drawReticle(){
  const el=$('reticle');
- if(game.flight||game.wait||game.finished){el.style.visibility='hidden';return}
+ // The stationary marker stays on screen through impact. Clear the centre
+ // immediately so it never hides the dart as it lands.
+ if(game.finished||owner().bot&&(game.flight||game.wait)){el.style.visibility='hidden';return}
  const a=cursor();
  // Transform a board-sized layer. Scaling a large offset by a tiny rounded
  // reticle width in WebKit can displace the visible target by several pixels.
  el.style.transform='translate3d('+a.x/4.6+'%,'+a.y/4.6+'%,0)';
- if(game.charge){
-  // Keep the arc below the crosshair near the top edge. Hysteresis is
-  // wider than the full sway so it never flips back and forth on its own.
+ if(!owner().bot){
+  // Avoid flipping the scale back and forth during tiny manual corrections.
   if(a.y<game.arcLimit)el.classList.add('below');
   else if(a.y>game.arcLimit+18)el.classList.remove('below');
  }
@@ -1367,11 +1371,15 @@ function aimBy(dx,dy){
  const f=Math.max(1,Math.hypot(a.x,a.y)/196);a.x/=f;a.y/=f;
 }
 function resetMeter(){
- $('reticle').removeAttribute('data-zone');
- $('reticle').classList.remove('below');
- $('bar').style.left='0%';
- $('power').textContent=owner().bot?'Zielen':'Timing';$('power').removeAttribute('data-zone');
- $('throw').textContent=owner().bot?owner().name.split(' ')[0]+' am Zug':'Wurf halten';
+ const sight=$('reticle');
+ sight.classList.remove('below','stopped');
+ $('power').textContent=owner().bot?'Zielen':'Timing';
+ $('power').removeAttribute('data-zone');
+ $('throw').textContent=owner().bot?owner().name.split(' ')[0]+' am Zug':'Werfen';
+ if(owner().bot){
+  sight.removeAttribute('data-zone');
+  $('bar').style.left='0%';
+ }else meter(0);
 }
 function grade(v){
  if(v>=perfect[0]&&v<=perfect[1])return 'green';
@@ -1379,33 +1387,29 @@ function grade(v){
  return 'red';
 }
 function meter(v){
- const zone=grade(v),label=$('power');
- const sight=$('reticle');
- if(game.charge){
-  if(sight.dataset.zone!==zone)sight.dataset.zone=zone;
-  $('releaseTick').setAttribute('transform','rotate('+arcAngle(v)+')');
- }else sight.removeAttribute('data-zone');
+ const zone=grade(v),sight=$('reticle');
+ game.marker=v;
+ if(sight.dataset.zone!==zone)sight.dataset.zone=zone;
+ $('releaseTick').setAttribute('transform','rotate('+arcAngle(v)+')');
  $('bar').style.left=100*v+'%';
- if(label.dataset.zone!==zone){
-  label.dataset.zone=zone;
-  label.textContent=({green:'Perfekt',yellow:'Okay',red:'Schlecht'})[zone];
- }
 }
-function charge(source){
- if(!canAim()||game.charge||game.pull)return;
- enableAudio();game.charge={source,t:game.clock};meter(0);$('throw').textContent='Loslassen';
- measureSight();drawReticle();
+function power(){
+ const t=(game.clock-game.sweepStart)%(2*sweepMs);
+ return Math.min(t,2*sweepMs-t)/sweepMs;
 }
-function power(){return 1-Math.abs(1-((game.clock-game.charge.t)/sweepMs)%2)}
-function release(source){
- if(!canAim()||game.charge?.source!==source)return;
- shoot(power(),0);
+function stopAndThrow(side=0){
+ if(!canAim())return;
+ // Use the last rendered position, even when a press falls between frames.
+ // Neither the next animation tick nor a later button release scores a shot.
+ const v=game.marker;
+ enableAudio();
+ shoot(v,side);
 }
 function shoot(v,side){
  const g=game;if(!canAim())return;
  const a=cursor(),e=v-.5,zone=grade(v);
- // A green release always lands at the exact reticle position.
- const drift=zone==='green'?0:zone==='yellow'?5+(Math.abs(e)-.08)*80:40+(Math.abs(e)-.29)*315;
+ // Green is exact. The penalty increases with distance outside the zone.
+ const drift=zone==='green'?0:zone==='yellow'?5+(Math.abs(e)-(.5-perfect[0]))*80:40+(Math.abs(e)-(.5-fair[0]))*315;
  const dart=hit(a.x+side*drift*.42,a.y-Math.sign(e)*drift);
  dart.zone=zone;
 
@@ -1416,13 +1420,19 @@ function launchDart(dart,v,side){
  dart.index=g.visit.length;
  sound('flight',.9,.94+v*.12,.12);
  const slow=pref.motion&&(dart.score===50||dart.score===60||g.phase==='match'&&owner().left===dart.score&&dart.score>0&&(!g.double||dart.m===2));
- g.charge=g.pull=null;g.flight={dart,t:g.clock,duration:slow?690:305,slow};
- $('reticle').style.visibility='hidden';
+ g.pull=null;g.flight={dart,t:g.clock,duration:slow?690:305,slow};
+ $('throw').disabled=true;
  dart.color=owner().color;dart.angle=[-.64,-.24,-1.06][dart.index]+side*.12;
  if(owner().bot){
   $('throw').textContent=owner().name.split(' ')[0]+' wirft';$('power').textContent='Wurf';
   $('instruction').textContent=owner().name.split(' ')[0]+' wirft auf '+g.plan.target+'.';
- }else{$('throw').textContent='…';meter(v)}
+ }else{
+  meter(v);
+  $('reticle').classList.add('stopped');
+  $('power').dataset.zone=dart.zone;
+  $('power').textContent=({green:'Perfekt',yellow:'Okay',red:'Schlecht'})[dart.zone];
+  $('throw').textContent='Gestoppt';
+ }
  if(slow){
   document.querySelector('.rig').style.transformOrigin=(50+dart.x/4.6)+'% '+(50+dart.y/4.6)+'%';
   document.querySelector('.rig').style.transform='scale(1.24)';
@@ -1492,17 +1502,16 @@ function draw(){
  drawReticle();
  // Avoid repainting the high-resolution board overlay while waiting for input.
  const recent=g.stuck.length && g.clock-g.stuck[g.stuck.length-1].landed<500;
- const winding=g.charge && g.clock-g.charge.t<270;
- const pose=g.wait?'wait':g.charge||g.pull?'held':'aim';
- if(!g.flight&&!recent&&!winding&&g.lastPose===pose&&g.aim.x===g.lastX&&g.aim.y===g.lastY)return;
- g.lastPose=g.flight||recent||winding?null:pose;g.lastX=g.aim.x;g.lastY=g.aim.y;
+ const pose=g.wait?'wait':'aim';
+ if(!g.flight&&!recent&&g.lastPose===pose&&g.aim.x===g.lastX&&g.aim.y===g.lastY)return;
+ g.lastPose=g.flight||recent?null:pose;g.lastX=g.aim.x;g.lastY=g.aim.y;
  c.clearRect(-400,-400,800,800);
  for(const d of g.stuck)drawDart(d,1);
  if(g.flight){
   const f=g.flight,t=clamp((g.clock-f.t)/f.duration,0,1);
   const u=f.slow?1-(1-t)**2.6:t;
   if(t===1)impact();else drawDart(f.dart,u);
- }else if(!g.wait&&(g.charge||g.pull||owner().bot)){
+ }else if(!g.wait){
   drawDart({...g.aim,color:owner().color,index:g.visit.length},0);
  }
 }
@@ -1518,7 +1527,7 @@ function tick(dt){
  else if(canAim()){
   const rate=dt*pref.speed*(g.fine?.043:.18);
   aimBy(rate*(+held('ArrowRight','KeyD')-held('ArrowLeft','KeyA')),rate*(+held('ArrowDown','KeyS')-held('ArrowUp','KeyW')));
-  if(g.charge)meter(power());
+  meter(power());
  }
  draw();
 }
@@ -1528,8 +1537,7 @@ let aiming=null;
 function cancelAim(){
  keys.clear();aiming=null;
  if(game){
-  game.pull=null;game.charge=null;game.fine=false;
-  if(!game.wait&&!game.flight)resetMeter();
+  game.pull=null;game.fine=false;
  }
 }
 function held(a,b){return keys.has(a)||keys.has(b)}
@@ -1538,16 +1546,17 @@ function bindPointer(){
  function point(e){
   if(!canAim()||aiming!==e.pointerId)return;
   const r=board.getBoundingClientRect();
-  game.aim={x:460*((e.clientX-r.left)/r.width-.5),y:460*((e.clientY-r.top)/r.height-.5)};
+  game.aim.x=460*((e.clientX-r.left)/r.width-.5);
+  game.aim.y=460*((e.clientY-r.top)/r.height-.5);
   aimBy(0,0);
   drawReticle();
  }
  board.onpointerdown=e=>{if(canAim()){e.preventDefault();aiming=e.pointerId;board.setPointerCapture(e.pointerId);point(e)}};
  board.onpointermove=point;
  board.onlostpointercapture=e=>{if(e.pointerId===aiming)aiming=null};
- button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);charge(e.pointerId)};
- button.onpointerup=e=>release(e.pointerId);
- button.onpointercancel=e=>{if(game.charge?.source===e.pointerId)cancelAim()};
+ button.onpointerdown=e=>{if(e.button===0){e.preventDefault();stopAndThrow()}};
+ // Keyboard activation and assistive technology don't send a pointerdown.
+ button.onclick=e=>{if(e.detail===0)stopAndThrow()};
 }
 function mark(b){
  focusButton?.classList.remove('pad');focusButton=b;
@@ -1579,9 +1588,10 @@ document.addEventListener('keydown',e=>{
  if(k.startsWith('Arrow')||k==='Space')e.preventDefault();
  if(k==='KeyZ'&&!e.repeat)zoomBoard();
  if(owner().bot)return;
- keys.add(k);if(!e.repeat&&k==='Space')charge('key');
+ if(k==='Space'){if(!e.repeat)stopAndThrow();return}
+ keys.add(k);
 });
-document.addEventListener('keyup',e=>{keys.delete(e.code);if(e.code==='Space')release('key')});
+document.addEventListener('keyup',e=>keys.delete(e.code));
 window.addEventListener('blur',()=>{cancelAim();if(active())pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&active())pause()});
 function disconnect(i){
@@ -1599,7 +1609,7 @@ function poll(now,dt){
  if(game)game.fine=held('ShiftLeft','ShiftRight');
  for(const p of pads){
   const id=p.index,old=previous.get(id)||{buttons:[],again:0},buttons=Array.from(p.buttons,b=>b.pressed||b.value>.45);
-  const down=i=>buttons[i]&&!old.buttons[i],up=i=>!buttons[i]&&old.buttons[i];
+  const down=i=>buttons[i]&&!old.buttons[i];
   const axis=i=>p.axes[i]||0;
   const state={buttons,again:old.again};previous.set(id,state);
   const n=slots.indexOf(id);
@@ -1628,20 +1638,16 @@ function poll(now,dt){
   const g=game,dead=x=>Math.sign(x)*Math.max(0,(Math.abs(x)-.14)/.86)**1.55;
   if(buttons[6])g.fine=true;
   const rate=dt*pref.speed*(g.fine?.055:.224);
-  // Release at the displayed aim point before applying this frame's stick input.
+  // Stop at the displayed aim point before applying this frame's stick input.
   // Safari reserves R2 on some devices. Use the lower face button for the shot.
-  if(down(0))charge('pad'+id);
-  if(up(0)){release('pad'+id);continue}
+  if(down(0)){stopAndThrow();continue}
   const y=axis(3);
-  if(!g.charge&&y>.62){g.pull={t:g.clock,x:axis(2)};$('power').textContent='Nach vorn';$('bar').style.left='50%'}
+  if(y>.62)g.pull={t:g.clock,x:axis(2)};
   if(g.pull){
    const age=g.clock-g.pull.t;
-   if(age>480){g.pull=null;resetMeter()}
+   if(age>480)g.pull=null;
    else if(y<-.55){
-    const side=axis(2)-g.pull.x*.35;
-    const error=(85-age)*.0015;
-    const v=clamp(.5+Math.sign(error||1)*(Math.abs(error)+Math.abs(side)*.42),0,1);
-    shoot(v,side);
+    stopAndThrow(axis(2)-g.pull.x*.35);
     continue;
    }
   }
