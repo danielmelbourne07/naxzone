@@ -208,6 +208,8 @@ body.play{--head:clamp(48px,9dvh,94px);--foot:0px;--edge:max(2.5vw,env(safe-area
 .plaque em{font:normal 4.4cqw/1 Cond;color:var(--lime);letter-spacing:0}
 #table{pointer-events:auto;cursor:crosshair;touch-action:none;border-radius:50%}
 #board{filter:saturate(1.2) contrast(1.1)}
+#finish-guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#finish-guide:empty{display:none}
 #flight{width:173.913043%;height:173.913043%;inset:-36.956522%;pointer-events:none}
 #reticle{position:absolute;inset:0;color:var(--active);pointer-events:none;visibility:hidden;will-change:transform}
 .play{--red:#fa424e;--yellow:#ffce31;--green:#1ae77a}
@@ -224,9 +226,6 @@ body.play{--head:clamp(48px,9dvh,94px);--foot:0px;--edge:max(2.5vw,env(safe-area
 #reticle[data-zone=green] .ring{stroke-width:2.7}
 #reticle.stopped .sight{visibility:hidden}
 #reticle.stopped #releaseTick{filter:drop-shadow(0 0 2px var(--zone))}
-#power[data-zone=green]{color:#49ed95}
-#power[data-zone=yellow]{color:#ffd64d}
-#power[data-zone=red]{color:#ff636d}
 .closeup.play{--size:min(91dvh,61vw);--height:53%}
 .closeup #arena{filter:brightness(.56)}
 .closeup .hardware,.closeup .plaque,.closeup .halo{opacity:.83}
@@ -253,17 +252,6 @@ body.play{--head:clamp(48px,9dvh,94px);--foot:0px;--edge:max(2.5vw,env(safe-area
 .shots.bulltxt{font-size:clamp(13px,1.18vw,22px)}
 .cricket{display:grid;grid-template-columns:repeat(7,1fr);font-size:clamp(11px,1vw,20px);text-align:center;padding:4px var(--step);line-height:1.14}
 .cricket b{display:block;color:var(--c)}
-.side.right{right:var(--edge);padding:var(--step)}
-.meta,.controls{display:flex;align-items:center;justify-content:space-between;gap:5px}
-#tip{color:#fff;font:clamp(18px,1.65vw,32px)/1.05 Cond;text-transform:uppercase}
-#turnname{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
-#instruction{font-size:clamp(14px,1.12vw,21px);color:#d6e4ff;margin:5px 0 .8em;line-height:1.25}
-.controls{display:grid;grid-template-columns:minmax(0,1fr) 44%;grid-template-rows:auto auto;gap:4px var(--step)}
-#power{font-size:clamp(13px,1.08vw,20px)}
-#meter{height:14px;border-radius:4px;background:linear-gradient(90deg,var(--bands));position:relative;margin:4px 0}
-#bar{position:absolute;outline:1.5px solid #051021;height:155%;width:4px;top:50%;left:0;translate:-50% -50%;background:white;box-shadow:0 0 4px black;border-radius:3px}
-#throw{grid-column:2;grid-row:1/3;touch-action:none;min-height:clamp(44px,6.8dvh,85px);font-size:clamp(18px,1.7vw,32px);-webkit-touch-callout:none}
-body:not(.ai-turn) #throw:disabled{background:#1a304d;color:var(--soft);box-shadow:none;border:1px solid #92aacf59;cursor:default}
 #call{position:absolute;left:50%;top:calc(var(--height) + var(--size)*.31);transform:translateX(-50%) skew(-7deg);font:normal clamp(25px,3.3vw,66px)/1.2 Anton;text-transform:uppercase;white-space:nowrap;color:#040a15;background:var(--lime);padding:.18em .52em;box-shadow:0 5px 30px #0009;pointer-events:none;border-radius:5px;max-width:90vw;overflow:hidden;text-overflow:ellipsis;z-index:2}
 #call:empty{display:none}
 #call:not(:empty){animation:pop .22s ease-out}
@@ -287,14 +275,11 @@ body:not(.ai-turn) #throw:disabled{background:#1a304d;color:var(--soft);box-shad
  .name{font-size:clamp(18px,2.55dvh,29px)}
  .num{font-size:clamp(28px,5dvh,50px)}
  .num.distance{font-size:clamp(16px,3.8vw,28px)}
- .shots span,#instruction{font-size:clamp(14px,1.95vw,19px)}
- .side.right{min-height:16.8dvh;display:flex;flex-direction:column;justify-content:space-evenly}
- #tip{font-size:clamp(18px,2.9vw,26px)}
- #throw{font-size:clamp(17px,2.8vw,26px)}
+ .shots span{font-size:clamp(14px,1.95vw,19px)}
  .play #headlabel{font-size:1.95vw}
 }
 @media(max-width:620px) and (max-aspect-ratio:11/10){
- body.play{--size:min(43dvh,79vw);--height:46%;--head:58px;--margin:2dvh;--step:2.2vw}
+ body.play{--size:min(45dvh,79vw);--height:46%;--head:58px;--margin:2dvh;--step:2.2vw}
  .closeup.play{--size:min(54dvh,96vw);--height:46%}
  .play #arena{top:13%;bottom:13%}
  .play #arena:before,.play #arena:after{background-size:auto 96%}
@@ -311,14 +296,6 @@ body:not(.ai-turn) #throw:disabled{background:#1a304d;color:var(--soft);box-shad
  .num small{font-size:10px}
  .shots{gap:4px}
  .shots span,.shots.bulltxt{font-size:12px}
- .side.right{bottom:var(--margin);min-height:0;width:auto;left:var(--edge);display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center;padding:3vw}
- #instruction{font-size:13px;margin:5px 0 0}
- .controls{display:flex;flex-direction:column;gap:5px}
- #power{font-size:12px}
- #meter{width:100%;margin:2px 0 6px;height:11px}
- #throw{font-size:19px;min-height:36px}
- .meta{display:block}.meta span{display:block}
- #tip{font-size:19px}
  .cricket{padding:2px;font-size:10px}
  #call{font-size:22px}
 }
@@ -328,37 +305,24 @@ body:not(.ai-turn) #throw:disabled{background:#1a304d;color:var(--soft);box-shad
  .score{min-height:clamp(42px,13dvh,62px);border-left-width:3px}
  .name{font-size:16px;padding-top:4px}
  .shots{margin-top:1px;margin-bottom:4px}
- .shots span,.shots.bulltxt,#instruction{font-size:12px}
- #instruction{margin:2px 0 5px}
- #tip{font-size:15px}
- #power{font-size:11px}
- #throw{font-size:15px;min-height:36px}
+ .shots span,.shots.bulltxt{font-size:12px}
  .num.distance{font-size:18px}
- #meter{height:10px}
  .cricket{padding:1px;font-size:10px}
 }
 @media(max-width:620px) and (max-height:705px) and (orientation:portrait){
  body.play{--size:min(39dvh,70vw);--height:46%}
  .closeup.play{--height:46%;--size:50dvh}
- .play .side.right{padding:1.9vw}
- #instruction{font-size:12px}
  .score{min-height:46px}
- #power{font-size:10px;line-height:1}
 }
 /* Leave space for the number ring with the close camera on tablets. */
 @media(min-aspect-ratio:111/100) and (max-aspect-ratio:8/5) and (min-height:561px){
  body.play.closeup{--size:min(85dvh,57vw);--hud:24vw;--edge:max(1.6vw,env(safe-area-inset-left));--margin:2.4dvh}
  .closeup .score{min-height:clamp(60px,9.6dvh,114px)}
- .closeup #instruction{font-size:clamp(13px,1.1vw,18px)}
- .closeup #throw{font-size:clamp(15px,1.68vw,25px)}
 }
 @media(max-aspect-ratio:11/10) and (min-width:621px){
  .play.closeup{--height:41%}
 }
 .ai-turn #table{cursor:default}
-.ai-turn #throw{color:var(--active);background:#122039;border:1px solid var(--active);box-shadow:none;cursor:default}
-.ai-turn #meter{background:linear-gradient(90deg,#32435e,var(--active))}
-.ai-turn #instruction{color:var(--active)}
 
 /* The fifth menu item and the one-player opponent selector */
 .row:nth-of-type(5){margin-left:-8%}
@@ -908,19 +872,13 @@ p.wm-hint{font-size:clamp(14px,1.15vw,17px);line-height:1.4;margin-top:12px;min-
 .sets-count{grid-column:2}
 .legs-count{grid-column:-3/-2}
 .wm-game .score-head span{color:var(--gold)}
-.meta.danger .label,.meta.danger #tip{color:var(--gold)}
 #reticle.vertical #releaseArc{transform:rotate(-90deg)}
 #reticle.vertical.arc-right #releaseArc{transform:scaleX(-1) rotate(-90deg)}
 #unlock{position:absolute;right:var(--edge);top:calc(var(--head) + 6px);background:#09192fea;border:1px solid #8eb5e5b3;border-radius:6px;gap:6px;min-height:39px;padding:4px 12px;font-size:clamp(14px,1.14vw,20px)}
 #unlock svg{width:1.05em}
-#power{white-space:nowrap}
 #call{max-width:41vw}
 .play #headlabel{font-size:clamp(14px,1.28vw,24px);max-width:51vw;overflow:hidden;text-overflow:ellipsis}
-#instruction{min-height:1.25em}
-.meta #tip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta .label{flex-shrink:0}
-.long-match .meta .label{letter-spacing:.035em}
-.play #throw{white-space:normal;overflow-wrap:anywhere}
+.warm-count{display:none}
 .review-actions .chip{font-size:clamp(14px,1.18vw,19px);min-height:46px;gap:.3em;padding-inline:.4em}
 .review-actions svg{width:1.25em}
 .winner-strip{background:linear-gradient(100deg,color-mix(in srgb,var(--c) 14%,#09132f),#0a1729);border-left:4px solid var(--c);border-radius:4px;display:grid;gap:5px;padding:14px 19px;margin-top:22px}
@@ -1018,6 +976,7 @@ p.wm-hint{font-size:clamp(14px,1.15vw,17px);line-height:1.4;margin-top:12px;min-
  #unlock{top:auto;bottom:calc(var(--margin) + 112px);font-size:13px;background:#04112ceb;min-height:34px}
  .review-actions .chip{font-size:14px}
  .play #headlabel{display:none}
+ .warm-count{display:inline;white-space:nowrap;color:white}
  #call{max-width:85vw}
 }
 @media(max-width:370px){
@@ -1050,7 +1009,6 @@ p.wm-hint{font-size:clamp(14px,1.15vw,17px);line-height:1.4;margin-top:12px;min-
  .walk-intro{bottom:2%}
  .walk-match span{font-size:24px}
  .walk-caption{padding-top:.32em}
- #power{letter-spacing:.025em}
 }
 /* Reserve the number ring and every double, also in the closer view. */
 @media(min-aspect-ratio:111/100){
@@ -1064,7 +1022,6 @@ p.wm-hint{font-size:clamp(14px,1.15vw,17px);line-height:1.4;margin-top:12px;min-
  .play.long-match.closeup .num.distance{font-size:clamp(14px,1.67vw,32px)}
  .play.long-match.closeup .sets .num.distance{font-size:clamp(21px,2.6vw,46px)}
  .play.long-match.closeup .score-head{font-size:clamp(11px,1.02vw,17px)}
- .play.long-match.closeup #instruction{font-size:clamp(12px,1.04vw,19px)}
 }
 @media(min-aspect-ratio:111/100) and (max-height:560px){
  .play.long-match.closeup{--height:49%;--hud:26vw;--step:.88vw}
@@ -1074,13 +1031,72 @@ p.wm-hint{font-size:clamp(14px,1.15vw,17px);line-height:1.4;margin-top:12px;min-
  .play.long-match.closeup .shots span{font-size:10px}
  .play.long-match.closeup .score-head{font-size:clamp(10px,1.4vw,12px)}
  .play.long-match.closeup .name{font-size:14px}
- .play.long-match.closeup .meta .label{font-size:11px}
- .play.long-match.closeup #power{font-size:10px}
- .play.long-match.closeup #throw{font-size:14px}
+}
+/* The timing arrow lives on the sight. At checkout use the active
+   player's existing throw row, so neither the score nor the board moves. */
+.shots.finish{container-type:inline-size;align-items:center;gap:3%;min-width:0;height:1.55em;border-radius:4px;padding:0 3%;white-space:nowrap;background:#f4cf6721;color:#ffda79;box-shadow:inset 0 0 0 1px #ffd37970;font:clamp(13px,1.15vw,24px)/1.2 Cond;text-transform:uppercase}
+.finish svg{width:min(12cqw,1.08em);height:1.08em;flex:none}
+.finish b{font-size:min(.92em,8cqw);font-weight:400;letter-spacing:.035em}
+.finish strong{font-size:min(1.17em,18cqw);font-weight:400;margin-left:auto}
+.finish[data-count="3"] b{display:none}
+.finish[data-count="3"] strong{font-size:min(1.17em,13.25cqw);margin-inline:auto}
+@container (width < 180px){
+ .finish[data-count="2"] b{display:none}
+ .finish[data-count="2"] strong{margin-inline:auto}
+}
+@container (width < 118px){
+ .finish b{display:none}
+ .finish strong{margin-inline:auto}
+}
+@container (width < 82px){
+ .finish[data-count="3"] svg,.finish[data-count="2"] svg{display:none}
+ .finish[data-count="3"] strong{font-size:min(1.1em,18cqw);word-spacing:-.12em;letter-spacing:-.025em}
+}
+.play{--throw-inset:2.25dvh;--throw-h:clamp(44px,6.3dvh,78px)}
+.play #throw{position:absolute;z-index:2;bottom:var(--throw-inset);left:50%;translate:-50% 0;width:clamp(126px,14.6vw,252px);height:var(--throw-h);min-height:0;touch-action:none;box-shadow:0 5px 20px #0009;font-size:clamp(18px,min(2vw,3.35dvh),34px);-webkit-touch-callout:none}
+.play #throw:disabled{background:#0a1934;color:var(--soft);box-shadow:none;border-color:#92aacf59;cursor:default}
+.ai-turn #throw{visibility:hidden}
+#instruction{position:absolute;z-index:2;top:calc(var(--head) + 10px);left:var(--edge);width:fit-content;max-width:min(24vw,450px);font:clamp(14px,1.22vw,23px)/1.25 Cond;padding:.44em .76em;border-radius:6px;background:#060f23ed;box-shadow:0 2px 12px #0004;color:#edf5ff;pointer-events:none}
+#instruction:empty{display:none}
+#instruction .caller-note>span{white-space:normal;overflow-wrap:anywhere}
+@media(min-aspect-ratio:111/100){
+ body.play.closeup{--height:49%;--throw-inset:1.4dvh}
+ .closeup .plaque{visibility:hidden}
+ .play.closeup #instruction{max-width:max(17vw,calc(50vw - 40dvh))}
+}
+@media(max-height:560px) and (min-aspect-ratio:11/10){
+ .play{--throw-h:clamp(34px,9.5dvh,44px)}
+ .play #throw{width:clamp(96px,16vw,145px);font-size:16px}
+ .shots.finish{font-size:12px}
+ .long-match .shots.finish{font-size:11px}
+ .long-match.closeup .shots.finish{font-size:10px}
+ #instruction{top:var(--head);max-width:26vw;font-size:13px}
+}
+@media(max-aspect-ratio:11/10){
+ .play #throw{width:clamp(134px,41vw,230px);font-size:clamp(19px,3.3vw,26px)}
+ body.play,body.play.closeup{--height:50%;--throw-inset:4dvh;--throw-h:clamp(48px,7.25dvh,78px)}
+ .play #instruction,.play.closeup #instruction{top:auto;left:50%;translate:-50% 0;bottom:calc(var(--throw-inset) + var(--throw-h) + 1.25dvh);max-width:92vw;text-align:center;font-size:clamp(14px,2.3vw,21px);white-space:nowrap}
+ #instruction .caller-note>span{white-space:nowrap}
+ .play #unlock{top:auto;bottom:var(--throw-inset);min-height:var(--throw-h);padding:0 9px}
+}
+@media(min-width:621px) and (max-aspect-ratio:11/10){
+ body.play{--size:min(52dvh,76vw);--height:51%}
+ body.play.closeup{--size:min(63dvh,94vw);--height:51%}
+ .play #scores,.play.long-match #scores{width:min(94vw,910px);left:50%;translate:-50% 0;top:var(--head);bottom:auto;display:flex}
+ .play .score{flex:1;min-width:0;border-top:0}
+ .play .score-head{display:none}
+ .long-match .tally{display:flex;flex-direction:column;gap:3px;justify-content:center}
+ .long-match .tally small{display:inline;font:14px Cond;text-transform:uppercase;color:#bedaff}
+ .shots.finish{font-size:clamp(14px,1.95vw,19px)}
+ .play.closeup .plaque{visibility:hidden}
+}
+@media(max-width:620px) and (max-aspect-ratio:11/10){
+ .shots.finish{font-size:12px}
+ .play #unlock{font-size:0;gap:0;width:var(--throw-h)}
+ .play #unlock svg{width:22px;height:22px}
 }
 
-/* Temporary commentary lives inside the existing HUD. No new board overlay,
-   no extra tab stop and no layout change to the throw button. */
+/* Caption text is temporary and never changes the size of the board. */
 .caller-note{display:flex;align-items:center;gap:.46em;color:#fff;min-width:0;pointer-events:none}
 .caller-note>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .caller-note:before{content:"";width:1.1em;height:.88em;flex:none;background:
@@ -1324,6 +1340,9 @@ function checkout(n,darts,double){
   return cache[n];
 }
 function findRoute(n,darts,double){
+  // In straight out, show the wide single rather than a treble with
+  // the same value (e.g. 18 rather than T6).
+  if(!double&&n<=20)return [String(n)];
   const last=(double?finishes:routes).find(t=>t.s===n);
   if(last)return [last.k];
   if(darts<2)return null;
@@ -1490,8 +1509,18 @@ const rivals=[
  ['Ben Taylor',19,18,12,'Bull'],
  ['Sara Novak',18,19,16,'Angriff']
 ].map(([name,first,second,finish,style],id)=>({name,first,second,finish,style,country:rivalCountries[id]}));
-function rivalTip(r,mode,double){
+function rivalTip(r,mode,double,level){
  const cricket=mode==='Cricket',a=r.first,b=r.second;
+ if(level===2){
+  if(cricket)return 'Schließt deine Punktefelder und nutzt offene Triple zum Kontern.';
+  return ({
+   Wechsel:'Wechselt zwischen T'+a+' und T'+b+' und plant auch den Single-Treffer ein.',
+   Serie:'Beginnt auf T'+a+' und wechselt bei blockiertem Feld auf T'+b+'.',
+   Sicher:double?'Bereitet D'+r.finish+' vor und greift bei Druck direkt an.':'Plant den kürzesten Weg zu einem sicheren Single.',
+   Bull:'Greift bei 50 Rest direkt das Bullseye an.',
+   Angriff:'Wechselt bei Rückstand auf T20 und T19.'
+  })[r.style];
+ }
  if(cricket)return ({
   Wechsel:'Wechselt zwischen '+a+' und '+b+' und schließt offene Felder.',
   Serie:'Schließt zuerst die '+a+' und baut dort einen Vorsprung auf.',
@@ -1545,10 +1574,127 @@ function scoringTarget(g,p,other,r,random){
  }
  return label;
 }
+// Plan in board coordinates and with public match information only. The
+// strength of a throw never depends on the human's accuracy or the score.
+function hardCricket(p,other,r){
+ const marks=(player,n)=>player.marks[targets.indexOf(n)];
+ const value=n=>n===25?50:3*n;
+ const priority=[...new Set([...(r.style==='Bull'?[25]:[]),r.first,r.second,...targets])];
+ const byYield=(a,b)=>value(b)-value(a);
+ const open=priority.filter(n=>marks(p,n)<3);
+ const banks=priority.filter(n=>marks(p,n)===3&&marks(other,n)<3).sort(byYield);
+ const threats=open.filter(n=>marks(other,n)===3).sort(byYield);
+ const lead=p.points-other.points;
+ const needs=other.marks.reduce((sum,m)=>sum+Number(m<3),0);
+ let bed;
+ // A winning close beats further scoring. With two marks and a safe
+ // lead, take the large single instead of risking a wire.
+ if(open.length===1&&lead>=0)bed=open[0];
+ else if(banks.length&&(lead<0||needs<=1&&lead<value(banks[0])))bed=banks[0];
+ else if(threats.length)bed=threats[0];
+ else if(banks.length&&open.length>1&&lead<(r.style==='Angriff'?90:45))bed=banks[0];
+ else bed=open.find(n=>marks(p,n)===2&&marks(other,n)<2)||open[0]||banks[0]||25;
+ if(bed===25)return 'Bull';
+ return (marks(p,bed)===2&&lead>=0&&(open.length===1||marks(other,bed)===3)?'':'T')+bed;
+}
+function hardScoring(g,p,other,r,random){
+ const {first,second,style}=r,roll=random();
+ const behind=p.left>other.left+45;
+ // Prefer the player's usual bed, switch to a high-scoring cover if
+ // two darts already occupy it, or to catch a rival in finishing range.
+ let n=style==='Wechsel'&&p.throws%2?second:first;
+ if(style==='Serie'&&roll<.13)n=second;
+ if(style==='Bull'&&p.throws%3===2&&!behind)n=25;
+ if(style==='Angriff'||behind||roll<.32)n=roll<.76?20:19;
+ if(style==='Sicher'&&!behind&&roll>.67)n=second;
+ const blocked=bed=>g.visit.filter(d=>d.n===bed&&d.m===3).length;
+ const cover=[second,20,19,first,18].find(bed=>bed!==n&&!blocked(bed));
+ if(cover&&(blocked(n)>=2||blocked(n)&&style!=='Serie'&&roll>.36))n=cover;
+ return n===25?'Bull':'T'+n;
+}
+// Value of the *next* visit. Don't leave a bogey like 169, a low odd
+// number, or a poor double when a safer lane can set up a good finish.
+function leaveValue(n,dbl,fav){
+ const out=checkout(n,3,dbl);
+ if(!out)return n<=170?2:Math.max(0,3-(n-170)*.04);
+ if(out.length===1){
+  if(!dbl)return n<=20?56:44;
+  if(n===50)return 39;
+  return 53-Math.min(9,doubleCost(out[0]))+(n===fav?4:0);
+ }
+ if(out.length===2)return 40-(n>60?6:0)-(out.at(-1)==='Bull'?5:0)-Math.min(5,doubleCost(out.at(-1))*.5);
+ return 23-(n>130?3:0)-(out.at(-1)==='Bull'?3:0);
+}
+// Evaluate the remaining visit on a hit, a single in the same wedge,
+// and a miss outside a double. Re-evaluate after each actual dart. The
+// table is shared by rivals with the same finishing preferences.
+const tacticalPlans=new Map();
+function hardFinish(g,p,other,r,darts){
+ const dbl=g.double,fav=dbl?2*r.finish:0;
+ const urgent=!!checkout(other.left,3,dbl);
+ const risk=urgent||r.style==='Bull';
+ const strength=Math.round(opponentSpread(g)*2);
+ const key=[dbl,fav,urgent,r.style==='Bull',strength].join('/');
+ let cache=tacticalPlans.get(key);
+ if(!cache){cache=[[],[],[],[]];tacticalPlans.set(key,cache)}
+ // Approximate the probability of landing in an 8 mm ring. This is a
+ // decision heuristic, independent of the sampled trajectory of the dart.
+ const ring=clampChance(.70+(8-strength)*.057);
+ const bull=clampChance(ring-(r.style==='Bull'?.025:.09));
+ function plan(n,k){
+  if(cache[k][n])return cache[k][n];
+  if(!k)return cache[k][n]={value:leaveValue(n,dbl,fav)*(urgent?.16:1)};
+  const canClose=!!checkout(n,k,dbl);
+  const setup=!canClose&&k===1&&!!checkout(n,2,dbl);
+  // A split at 50 should be priced the same in a two-dart plan as
+  // it is when the opponent actually gets there.
+  const direct=dbl&&n===50?k===1||risk?'Bull':String(fav>=30?50-fav:18):
+   dbl&&n<=40&&n%2===0?'D'+n/2:null;
+  const value=(left)=>left===0?100:left<(dbl?2:1)?-5:plan(left,k-1).value;
+  let best=-Infinity,bed;
+  for(const t of routes){
+   const rest=n-t.s,label=t.k,kind=label[0],double=kind==='D'||label==='Bull';
+   if(direct&&label!==direct)continue;
+   if(rest<0||dbl&&(rest===1||!rest&&!double))continue;
+   if(rest&&(canClose&&!checkout(rest,k-1,dbl)||setup&&!checkout(rest,1,dbl)))continue;
+   let merit=value(rest);
+   if(kind==='T'){
+    merit=ring*merit+(1-ring)*value(n-t.s/3);
+   }else if(kind==='D'){
+    merit=ring*merit+(1-ring)*.5*(value(n-t.s/2)+value(n));
+   }else if(label==='Bull'){
+    merit=bull*merit+(1-bull)*value(n-25);
+   }else if(label==='25'){
+    // Aiming at the thin outer bull can also hit the inner bull.
+    merit=.74*merit+.13*(value(n-50)+value(n-10));
+   }
+   if(!rest)merit+=k*.85;
+   else if(dbl&&rest===fav)merit+=1.4;
+   else if(dbl&&(rest===40||rest===32))merit+=.85;
+   // Prefer a wide single for the lay-up. Keep the double-double route
+   // for emergencies instead of repeatedly targeting the outer wire.
+   if(dbl&&rest&&!direct){
+    if(double)merit-=urgent?2.8:6;
+    if(n<=60&&(kind==='T'||double))merit-=4;
+   }
+   if(kind==='T'&&t.s>=54)merit+=.06*t.s/3;
+   if(merit>best){best=merit;bed=label}
+  }
+  return cache[k][n]={value:best,bed};
+ }
+ return plan(p.left,darts).bed;
+}
+function clampChance(rate){return Math.max(.44,Math.min(.96,rate))}
+
 function chooseTarget(g,random=Math.random){
  if(g.phase==='bull')return 'Bull';
  const p=g.players[g.turn],other=g.players[1-g.turn];
  const profile=p.profile||rivals[1];
+ if(g.level===2){
+  if(g.mode==='Cricket')return hardCricket(p,other,profile);
+  if(p.left>230)return hardScoring(g,p,other,profile,random);
+  return hardFinish(g,p,other,profile,3-g.visit.length);
+ }
  if(g.mode==='Cricket')return cricketTarget(p,other,g.level,profile);
  const left=p.left,darts=3-g.visit.length;
  if(!g.double&&left<=20)return String(left);
@@ -1582,17 +1728,18 @@ function targetPoint(label){
  return {x:r*Math.sin(a),y:-r*Math.cos(a)};
 }
 // A specialist on T17/T16 needs a slightly tighter grouping than a T20
-// specialist for a comparable average. The 5% cap guarantees that even the
+// specialist for a comparable average. The caps guarantee that even the
 // least precise rival in a later round groups better than the previous field.
 function opponentSpread(g){
- const base=g.series?.sigma??[22,10.5,4.1][g.level],profile=g.players[g.turn].profile;
+ const base=g.series?.sigma??[22,10.5,3.05][g.level],profile=g.players[g.turn].profile;
  // Avoid making repeated tied inner bulls nearly certain at pro level.
  if(g.phase==='bull')return g.series?.setsToWin>1?5.25+.35*base:base;
- if(!g.series?.sigma||!profile||g.mode==='Cricket')return base;
+ if((!g.series?.sigma&&g.level!==2)||!profile||g.mode==='Cricket')return base;
  const {first,second,style}=profile;
  const main=style==='Serie'?.75:.5;
  const lane=main*first+(1-main)*second;
- return base*(1+Math.max(-.05,Math.min(.05,(lane-18.2)*.045)));
+ const cap=g.level===2&&g.series?.sigma ? .028 : .05;
+ return base*(1+Math.max(-cap,Math.min(cap,(lane-18.2)*.045)));
 }
 function planOpponent(g,random=Math.random){
  const target=chooseTarget(g,random),center=targetPoint(target);
@@ -1611,7 +1758,6 @@ function moveOpponent(g){
  const sway=pref.motion?Math.sin(u*8)*(1-u)*5:0;
  g.aim.x=a.from.x+(a.x-a.from.x)*t+sway;
  g.aim.y=a.from.y+(a.y-a.from.y)*t-sway;
- $('bar').style.left=u*100+'%';
  if(u===1){
   g.aim.x=a.x;g.aim.y=a.y;
   launchDart(hit(a.x,a.y),.5,0);
@@ -1630,7 +1776,7 @@ const cupLegs=[2,2,3,4];
 const cupSpread=[
  [22,17,14,11.75],
  [12,10,8.3,6.5],
- [7.7,6.3,5.1,4.1]
+ [4.15,3.77,3.38,3.05]
 ];
 function cupFormat(c,round=c.rounds.length-1){
  if(c.world)return worldFormat(c,round);
@@ -1763,7 +1909,7 @@ const worldSets=[3,3,4,4,5,6,7];
 const worldSpread=[
  [22,18.3,15.8,13.7,12,10.45,9],
  [14,12.2,10.5,9.1,7.8,6.6,5.4],
- [10.5,9.1,7.8,6.45,5.4,4.6,3.8]
+ [4.15,3.88,3.61,3.36,3.13,2.9,2.68]
 ];
 function worldFormat(c,round){
  return {setsToWin:worldSets[round],legsToWin:3,sigma:worldSpread[c.level][round]};
@@ -1901,7 +2047,9 @@ function createWorld(settings,name,shade,random=Math.random){
 const worldHold=[
  [.54,.55,.56,.58,.59,.60,.62],
  [.57,.59,.60,.62,.64,.66,.68],
- [.60,.62,.64,.66,.68,.70,.74]
+ // 18,000 hard CPU duels per round. At finalist accuracy a nine-dart
+ // break of throw is common enough to reduce the starter's advantage.
+ [.726,.753,.788,.815,.825,.821,.788]
 ];
 function simulateWorld(c,ids,random){
  const round=c.rounds.length-1;
@@ -1947,11 +2095,11 @@ function esc(t){return t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceA
 function read(key,base){try{return {...base,...JSON.parse(localStorage.getItem('naxdarts.'+key))}}catch{return base}}
 function save(key,data){try{localStorage.setItem('naxdarts.'+key,JSON.stringify(data));return true}catch{return false}}
 const pref=read('prefs',{sound:true,ambience:true,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,speed:1,level:1,mode:'501',bull:true,double:true,
- distance:1,technique:'classic',commentary:true,captions:true,aiSpeed:1,walk:'cups',country:'DE',lens:'touch'});
+ distance:1,technique:'classic',commentary:true,captions:true,aiSpeed:1,walk:'cups',country:'DE',lens:'touch',sway:true});
 // Retain compatible saves when settings change between published versions.
 for(const [key,options] of Object.entries({
  speed:[1,.65,1.45],level:[1,0,2],mode:['501','301','Cricket'],distance:[1,2,3,4,'wm'],
- technique:['classic','precision'],aiSpeed:[1,2,3],walk:['cups','all','off'],lens:['touch','on','off']
+ technique:['classic','precision'],aiSpeed:[1,2,3],walk:['cups','all','off'],lens:['touch','on','off'],sway:[true,false]
 }))if(!options.includes(pref[key]))pref[key]=options[0];
 const colors=['#ff595e','#44c4ff','#c0fa32','#ff9a54','#fa74ce'];
 const names=['Spieler 1','Spieler 2'], shades=[0,1],slots=[null,null],lost=[false,false];
@@ -2064,7 +2212,7 @@ function setup(){
  const bot='<div class="person opponent" style="--c:'+colors[shades[1]]+'">'+(cupSetup?
   '<div class="status">'+icon('cup')+'NAX Cup</div><div class="rank">15 Gegner</div><span class="rival-info">4 Runden · K. o.</span>':
   '<div class="status">'+icon('bot')+'Computer</div><div class="rival-picker">'+btn('pick:prev',icon('back'),'picker','Vorheriger Gegner')+'<b>'+rival.name+'</b>'+btn('pick:next',icon('next'),'picker','Nächster Gegner')+'</div><span class="rival-info">'+rival.style+' · '+(rivalIndex+1)+' / 15</span>')+'</div>';
- const hint=cupSetup?'Vier Siege bis zum Pokal. Du brauchst 2, 2, 3 und im Finale 4 gewonnene Legs. Die KI wird mit jeder Runde stärker.':versusAI?rival.name+' · '+rivalTip(rival,pref.mode,pref.double):pref.mode==='Cricket'?'Schließe 15 bis 20 und Bull mit je drei Treffern. Wer alle Felder schließt und mindestens gleichauf liegt, gewinnt.':'Fehlende Controller kannst du durch Touch, Maus oder Tastatur ersetzen.';
+ const hint=cupSetup?'Vier Siege bis zum Pokal. Du brauchst 2, 2, 3 und im Finale 4 gewonnene Legs. Die KI wird mit jeder Runde stärker.':versusAI?rival.name+' · '+rivalTip(rival,pref.distance==='wm'?'501':pref.mode,pref.distance==='wm'||pref.double,pref.level):pref.mode==='Cricket'?'Schließe 15 bis 20 und Bull mit je drei Treffern. Wer alle Felder schließt und mindestens gleichauf liegt, gewinnt.':'Fehlende Controller kannst du durch Touch, Maus oder Tastatur ersetzen.';
  const matchRules=!cupSetup&&pref.distance==='wm';
  app.innerHTML=`<section class="panel setup-panel ${versusAI?'ai-setup':''}">
   <div class="flex"><h2>${cupSetup?'NAX Cup':versusAI?'Gegen KI':'1 gegen 1'}</h2>${btn('pair',icon('pad')+'Verbinden','chip')}</div>
@@ -2098,6 +2246,7 @@ function settings(tab=settingsTab){
  }else{
   const selectable=!game||game.mode==='Training'&&!game.warmup;
   content=(selectable?option('Wurf','technique',techniques):'<div class="flex option"><strong>Wurf</strong><b>'+techniqueName(game.technique)+'</b></div>')+
+   option('Fadenkreuz','sway',[[true,'Leicht bewegt'],[false,'Ruhig']])+
    option('Zieltempo','speed',[[.65,'Langsam'],[1,'Normal'],[1.45,'Schnell']])+
    option('KI-Tempo','aiSpeed',[[1,'1×'],[2,'2×'],[3,'3×']])+
    '<p>'+(selectable?techniqueHint():'Die Wurftechnik bleibt für die gesamte Partie gleich.')+' Das KI-Tempo verkürzt die Wartezeit, die Spielstärke bleibt gleich.</p>';
@@ -2119,9 +2268,9 @@ function help(tab='aim'){
  let content='';
  if(tab==='aim'){
   content='<div class="guide-arc">'+timingArc().replaceAll('id="releaseArc"','class="demo-arc"').replaceAll('id="releaseTick"','class="demo-tick"')+'</div>'+
-   '<p><b>Klassisch</b><br>Ziel anvisieren. Drücke einmal bei Grün. Der weiße Pfeil stoppt sofort. Deine Hand bleibt ruhig, bis du selbst nachzielst.</p>'+
+   '<p><b>Klassisch</b><br>Das Fadenkreuz pendelt leicht. Drücke bei Grün, wenn der Mittelpunkt auf deinem Ziel liegt. In den Einstellungen kannst du es auf „Ruhig“ stellen.</p>'+
    '<p><b>Präzision</b><br>Drücke zweimal. Beim ersten Druck legst du die Richtung fest. Ein grüner Haken bestätigt die Mitte. Ein kleiner Pfeil zeigt an, ob der Dart nach links oder rechts abweicht. Mit „Neu zielen“, B / Kreis oder der Rücktaste kannst du die erste Eingabe zurücknehmen. Der zweite Druck bestimmt die Höhe am seitlichen Bogen.</p>'+
-   '<p><b>Grün</b> trifft genau. <b>Gelb</b> streut leicht, <b>Rot</b> deutlich. Die Position zur Mitte bestimmt die Richtung. Im Training kannst du beide Würfe ausprobieren.</p>';
+   '<p><b>Grün</b> trifft genau. <b>Gelb</b> streut leicht, <b>Rot</b> deutlich. Die Position zur Mitte bestimmt die Richtung. Sobald du mit deinen übrigen Darts ausmachen kannst, zeigt die Punktetafel in Gold, was du treffen musst.</p>';
  }else if(tab==='controls'){
   content='<p><b>Controller</b><br>Linker Stick zum Zielen, LT / L2 für Feinkorrekturen. Bei Grün A (Xbox) oder ✕ (PlayStation) drücken. Alternativ den rechten Stick zurückziehen und bei Grün nach vorne schnippen.</p>'+
    '<p><b>Touch & Maus</b><br>Die Scheibe antippen oder darüber ziehen. Den Zielpunkt loslassen und bei Grün die Wurftaste antippen.</p>'+
@@ -2651,7 +2800,7 @@ function showCup(tab){
  const round=cup.rounds.length-1;
  const chosen=tab??round;
  const won=cup.champion===humanId;
- const note=done?(won?'Vier Siege in vier Runden.':('Dein Aus im '+stages[cup.rounds.findIndex(r=>r[0].winner!==humanId)]+'.')):rivalTip(cupOpponent(),cup.mode,cup.double);
+ const note=done?(won?'Vier Siege in vier Runden.':('Dein Aus im '+stages[cup.rounds.findIndex(r=>r[0].winner!==humanId)]+'.')):rivalTip(cupOpponent(),cup.mode,cup.double,cup.level);
  const heading=done?(won?'Du hast den Pokal gewonnen!':'Turniersieg für '+entrant(cup.champion)):stages[round]+' gegen '+cupOpponent().name;
  const tabs=['Achtel','Viertel','Halb','Finale'].map((title,i)=>btn('stage:'+i,title,'chip'+(chosen===i?' on':''),stages[i])).join('');
  const columns=stages.map((title,i)=>{
@@ -2802,7 +2951,7 @@ function showWorld(tab,offset=0){
  const overview='<div class="wm-bill">'+
   '<div class="wm-round"><div class="eyebrow"><i></i>Darts-WM</div><h2>'+heading+'</h2><p>'+sub+'</p></div>'+
   (done?'':'<div class="faceoff"><div class="names">'+countryMark(c.country)+'<b>'+esc(c.name)+'</b><i>VS</i>'+countryMark(profile.country)+'<b>'+profile.name+'</b></div>'+
-    '<div class="scouting">'+icon('bot')+'<span>'+rivalTip(profile,'501',true)+'</span></div>'+
+    '<div class="scouting">'+icon('bot')+'<span>'+rivalTip(profile,'501',true,cup.level)+'</span></div>'+
     '<div class="ramp"><div class="strength">'+worldStages.map((_,i)=>'<i class="'+(i<=current?'on':'')+'"></i>').join('')+'</div>'+levels[c.level]+' · Stufe '+(current+1)+'/7<span class="tech-label"> · '+techniqueName(c.technique)+'</span></div></div>')+
   '<div class="bill-action">'+(done?btn('newcup','Neue WM'+icon('next'),'primary gold'):btn('leg',(c.pending?'Fortsetzen':'Zum Match')+icon('next'),'primary gold')+practiceLink(c))+'</div></div>';
  const pager=pages>1?'<div class="wm-pager">'+btn(link(round,(chunk+pages-1)%pages),icon('back'),'pager','Vorherige Paarungen')+
@@ -3188,7 +3337,7 @@ function checkpoint(g=game){
  const s={v:1,roundIndex:cup.rounds.length-1,opponent:cup.rounds.at(-1)[0].ids[1],
   series:g.series,phase:g.phase,turn:g.turn,bull:g.bull,lead:g.lead,round:g.round,before:g.before,
   players:g.players.map(copyPlayer),visit:g.visit,lastBull:g.lastBull,action:g.action||null,
-  analysis:g.analysis,highlights:g.highlights,technique:g.technique,locked:g.locked,marker:g.marker,sweep:(g.clock-g.sweepStart)%(sweepMs*2)};
+  analysis:g.analysis,highlights:g.highlights,technique:g.technique,locked:g.locked,lockedX:g.lockedX,swayTime:g.swayTime,marker:g.marker,sweep:(g.clock-g.sweepStart)%(sweepMs*2)};
  // Keep the in-memory resume point detached as well, including the analysis.
  cup.pending=JSON.parse(JSON.stringify(s));
  saveCup();
@@ -3210,6 +3359,13 @@ function validState(c,x){
 function loadMatch(g){
  const x=g.cupMatch&&cup.pending;
  if(!x)return false;
+ // The grouping in a saved series must agree with its draw. Upgrade only
+ // the exact value used for this round by the original hard setting.
+ if(cup.level===2&&x.series){
+  const old=cup.world?[10.5,9.1,7.8,6.45,5.4,4.6,3.8]:[7.7,6.3,5.1,4.1];
+  const round=cup.rounds.length-1;
+  if(x.series.sigma===old[round])x.series.sigma=cupFormat(cup).sigma;
+ }
  if(!validState(cup,x)){
   delete cup.pending;saveCup();toast('Spielstand unvollständig. Diese Partie beginnt neu.');
   return false;
@@ -3227,10 +3383,14 @@ function loadMatch(g){
   for(const k of playerFields)p[k]=saved[k];
   p.marks=saved.marks;p.aim=saved.aim;p.last=saved.last.map(d=>rehydrate(d,i));
  }
+ g.swayTime=Number.isFinite(x.swayTime)&&x.swayTime>=0?x.swayTime:0;
  g.winKind=findAction(g,g.action);g.highlights=cleanHighlights(x.highlights,2);
  resetAim();
  if(!owner().bot){
-  if(g.technique==='precision'&&Number.isFinite(x.locked)&&x.locked>=0&&x.locked<=1)g.locked=x.locked;
+  if(g.technique==='precision'&&Number.isFinite(x.locked)&&x.locked>=0&&x.locked<=1){
+   g.locked=x.locked;
+   g.lockedX=Number.isFinite(x.lockedX)&&Math.abs(x.lockedX)<=202?x.lockedX:g.aim.x;
+  }
   if(Number.isFinite(x.sweep))g.sweepStart=g.clock-x.sweep;
   meter(power());setAxis();
  }
@@ -3350,7 +3510,8 @@ function restorePractice(g){
   if(d.r<=222)g.stuck.push(d);
   const outcome=recordThrow(g,d);
   recordAnalysis(g,d,outcome);
-  Object.assign(g.aim,d.at);
+  const base=throws[i].base;
+  Object.assign(g.aim,isPoint(base)?{x:base.x,y:base.y}:d.at);
   if(outcome==='turn'&&i<8){
    owner().last=g.visit;
    g.round++;
@@ -3364,7 +3525,7 @@ function savePractice(d){
  const {x,y,horizontal,vertical,at}=d;
  const darts=practiceList(cup).slice();
  if(darts.length>=9)return;
- darts.push({x,y,horizontal,vertical,at});
+ darts.push({x,y,horizontal,vertical,at,base:{...game.aim}});
  cup.warmup={index:cup.rounds.length-1,darts};
  saveCup();
 }
@@ -3824,8 +3985,8 @@ function lensMarkup(){
 }
 function fitLens(board,ceiling){
  const lens=$('lens');if(!lens)return;
- const controls=document.querySelector('.side.right').getBoundingClientRect(),bounds=app.getBoundingClientRect();
- const margin=Math.max(10,(bounds.width-controls.right)*.75);
+ const bounds=app.getBoundingClientRect(),controls=$('throw').getBoundingClientRect();
+ const margin=Math.max(10,bounds.width*.03);
  const side=bounds.width-board.right-margin-17,available=controls.top-ceiling-96;
  const size=Math.floor(Math.min(294,board.width*.55,side,available));
  const room=size>=Math.max(122,board.width*.28);
@@ -3844,7 +4005,7 @@ function aimLens(){
    !owner().bot&&!g.flight&&!g.wait&&!g.finished;
  if(lens.hidden!==!show)lens.hidden=!show;
  if(!show)return;
- const {x,y}=g.aim,view=$('reticle');
+ const {x,y}=cursor(),view=$('reticle');
  if(!g.wideLens){
   if(x>24)lens.classList.add('left');
   if(x< -24)lens.classList.remove('left');
@@ -3852,12 +4013,12 @@ function aimLens(){
  $('lens-board').style.transform='translate3d('+(-50-x/4.6)+'%,'+(-50-y/4.6)+'%,0)';
  lens.style.color='var(--'+grade(g.marker)+')';
  const arc=$('lens-arc');
- arc.style.transform=g.locked!=null?(x< -100?'scaleX(-1) ':'')+'rotate(-90deg)':view.classList.contains('below')?'scaleY(-1)':'none';
+ arc.style.transform=g.locked!=null?(view.classList.contains('arc-right')?'scaleX(-1) ':'')+'rotate(-90deg)':view.classList.contains('below')?'scaleY(-1)':'none';
  $('lens-tick').setAttribute('transform','rotate('+arcAngle(g.marker)+')');
  const mark=$('lens-mark');mark.hidden=g.locked==null;
  if(g.locked!=null){
   mark.style.background='var(--'+grade(g.locked)+')';
-  mark.classList.toggle('opposite',x< -100);
+  mark.classList.toggle('opposite',view.classList.contains('arc-right'));
   const name=grade(g.locked)==='green'?'ok':g.locked<.5?'back':'next';
   if(mark.dataset.name!==name){mark.dataset.name=name;mark.innerHTML=icon(name)}
  }
@@ -3867,9 +4028,8 @@ let pen;
 const sweepMs=750; // One pass from the left edge to the right edge.
 const perfect=[.45,.55], fair=[.21,.79];
 const edges=[0,fair[0],perfect[0],perfect[1],fair[1],1];
-// The pointer, both scales and the actual throw share the same cutoffs.
+// The sight, magnifier and actual throw share the same cutoffs.
 const bands=edges.slice(1).map((end,i)=>({start:edges[i],end,zone:grade((edges[i]+end)/2)}));
-const track=bands.map(({start,end,zone})=>'var(--'+zone+') '+(100*start)+'% '+(100*end)+'%').join(',');
 const arcAngle=v=>(v-.5)*144;
 function timingArc(){
  const pt=v=>{
@@ -3899,7 +4059,7 @@ function measureSight(){
  fitLens(board,ceiling);
 }
 const sightSize=new ResizeObserver(measureSight);
-// Respect the measured safe area and both HUD corners, including Safari's
+// Respect the measured safe area, scoreboard and throw button, including Safari's
 // dynamic bars. The input surface and the artwork use this very same box.
 function fitBoard(){
  if(!game||!$('scores'))return;
@@ -3907,7 +4067,7 @@ function fitBoard(){
  const cx=bounds.left+bounds.width/2;
  const cy=bounds.top+bounds.height*parseFloat(getComputedStyle(document.body).getPropertyValue('--height'))/100;
  let radius=Math.min(bounds.bottom-cy,bounds.width/2);
- for(const selector of ['#scores','.side.right','#headlabel']){
+ for(const selector of ['#scores','#throw','#headlabel']){
   const r=document.querySelector(selector).getBoundingClientRect();
   if(!r.width||!r.height)continue;
   radius=Math.min(radius,Math.hypot(cx-clamp(cx,r.left,r.right),cy-clamp(cy,r.top,r.bottom)));
@@ -3948,7 +4108,7 @@ function start(mode,ai=false,cupMatch=false,warmup=false){
  }
  const rules=series.setsToWin>1;
  game={mode,players,ai,level,cupMatch,world,warmup,series,technique,turn:0,double:rules||settings.double,
-  phase:(rules||settings.bull)&&!practice?'bull':'match',bull:[],clock:0,round:1,flight:null,wait:0,finished:false};
+  phase:(rules||settings.bull)&&!practice?'bull':'match',bull:[],clock:0,swayTime:0,round:1,flight:null,wait:0,finished:false};
  app.innerHTML=`
   <div class="rig">
    <div class="stage">
@@ -3957,6 +4117,7 @@ function start(mode,ai=false,cupMatch=false,warmup=false){
     <div class="plaque">NAX <em>${game.world?'DARTS WM':'DARTS'}</em></div>
     <div id="table">
      <img id="board" alt="Dartscheibe" draggable="false" src="${boardSource}">
+     <svg id="finish-guide" viewBox="-230 -230 460 460" aria-hidden="true"></svg>
      <canvas id="flight" width="1920" height="1920"></canvas>
      <div id="reticle" aria-hidden="true">
       ${timingArc()}<span id="fixed-axis"></span>
@@ -3970,14 +4131,9 @@ function start(mode,ai=false,cupMatch=false,warmup=false){
    </div>
   </div>
   <div class="side" id="scores"></div>
-  <div class="side right">
-   <div id="info"></div>
-   <div class="controls"><div class="label" id="power">Timing</div>
-    <div id="meter" style="--bands:${track}"><div id="bar"></div></div>
-    <button id="throw" class="primary">Werfen</button>
-   </div>
-  </div>
-  ${lensMarkup()}<div id="call" role="status"></div><button id="unlock" data-do="unlock" hidden>${icon('undo')} Neu zielen</button>`;
+  <div id="instruction" aria-live="polite"></div>
+  <button id="throw" class="primary">Werfen</button>
+  ${lensMarkup()}<div id="call" role="status"></div><button id="unlock" aria-label="Neu zielen" data-do="unlock" hidden>${icon('undo')} Neu zielen</button>`;
  document.body.classList.toggle('solo',practice);
  document.body.classList.toggle('closeup',!!pref.zoom);
  document.body.classList.toggle('moving',!!pref.motion);
@@ -3997,17 +4153,19 @@ function start(mode,ai=false,cupMatch=false,warmup=false){
 }
 function observeBoard(){
  sightSize.observe($('table'));sightSize.observe($('scores'));sightSize.observe(app);
- for(const element of [app,$('scores'),document.querySelector('.side.right'),$('headlabel')])layoutSize.observe(element);
+ for(const element of [app,$('scores'),$('throw'),$('headlabel')])layoutSize.observe(element);
  document.querySelector('.stage').addEventListener('animationend',measureSight,{once:true});
 }
 function resetAim(){
- // Each player owns their aim, including across visits. Only explicit input
- // moves a human's target. Opponents steer a separate point.
+ // Keep each player's manual aim across visits. Sway is only an offset:
+ // it never accumulates into stick, touch or mouse coordinates.
  const p=owner();
  if(!p.aim)p.aim={x:0,y:-36};
  game.aim=p.aim;
- game.fine=false;game.pull=null;game.locked=null;
- game.plan=p.bot?planOpponent(game):null;
+ game.fine=false;game.pull=null;game.locked=null;game.lockedX=null;game.released=null;
+ // Reloading an impact also replays its pending turn/leg transition.
+ // Only plan a new dart once there is actually a throw to make.
+ game.plan=p.bot&&!game.action?planOpponent(game):null;
  game.sweepStart=game.clock;
  game.lastPose=null;
  aiming=null;
@@ -4020,9 +4178,43 @@ function newVisit(i){
  if(!g.finished&&g.phase==='match'&&owner().legThrows)caller.visit(g);
 
 }
+// Mark just the next bed. Use the same millimetres and sector order as
+// hit(), and leave the dart, wires and moving sight on top.
+function showFinish(bed){
+ const guide=$('finish-guide');
+ if(!bed){guide.replaceChildren();return}
+ let path='',angle=0,pointer=10;
+ if(bed==='Bull'||bed==='25'){
+  const ring=r=>'M0 -'+r+'a'+r+' '+r+' 0 1 1 0 '+2*r+'a'+r+' '+r+' 0 1 1 0 -'+2*r+'Z';
+  path=(bed==='25'?ring(15.9):'')+ring(6.35);
+  if(bed==='25')pointer=20;
+ }else{
+  const [inside,outside]=bed[0]==='D'?[162,170]:bed[0]==='T'?[99,107]:[107,162];
+  angle=18*order.indexOf(Number(bed.replace(/^[DT]/,'')));
+  const edge=(r,side)=>side*r*Math.sin(Math.PI/20)+' '+(-r*Math.cos(Math.PI/20));
+  const arc=(r,sweep)=>'A'+r+' '+r+' 0 0 '+sweep+' '+edge(r,sweep?1:-1);
+  path='M'+edge(outside,-1)+arc(outside,1)+'L'+edge(inside,1)+arc(inside,0)+'Z';
+  pointer=inside===107?151:outside+3;
+ }
+ guide.innerHTML='<g transform="rotate('+angle+')" stroke-linejoin="round" fill-rule="evenodd">'+
+  '<path d="'+path+'" fill="#ffc84d" fill-opacity=".14" stroke="#402300" stroke-width="3.4"/>'+
+  '<path d="'+path+'" fill="none" stroke="#ffe396" stroke-width="1.8"/>'+
+  '<path d="M0 -'+pointer+'l-5.5 -7h11Z" fill="#ffdb71" stroke="#241500" stroke-width="1.4"/></g>';
+}
+function finishLine(route,s,who){
+ if(!route)return '';
+ const type=route.length===1?({leg:'Legdart',set:'Satzdart',match:'Matchdart'})[legOutcome(s,who)]:'Checkout';
+ const labels=route.map(bed=>bed==='Bull'?'Bullseye':bed.replace(/^T/,'Triple ').replace(/^D/,'Doppel '));
+ return '<div class="shots finish" data-count="'+route.length+'" role="status" aria-label="'+type+' · '+labels.join(', ')+'">'+
+  icon('aim')+'<b>'+type+'</b><strong id="tip">'+route.join(' › ')+'</strong></div>';
+}
 function refresh(){
  const g=game,p=owner(),bull=g.phase==='bull',practice=g.mode==='Training',cricket=g.mode==='Cricket';
  const s=g.series,sets=bySets(g);
+ const route=bull||practice||cricket||p.bot||g.action==='bust'||g.action==='win'?null:checkout(p.left,3-g.visit.length,g.double);
+ showFinish(route?.[0]);
+ const finish=finishLine(route,s,g.turn);
+ const warmup=g.warmup?Math.min(9,p.throws+(g.wait?0:1))+' / 9':'';
  const race=sets?s.setsToWin+' Gewinnsätze':multi(g)?s.legsToWin+' Gewinnlegs':'';
  const raceLabel=sets?suddenDeath(s)?'Sudden Death':isDecider(s)?'Entscheidungssatz':race:race;
  const top=multi(g)?'<div class="score-head"><span>'+raceLabel+'</span>'+(sets?'<b>Sätze</b>':'')+'<b>Legs</b><b>'+(cricket?'Punkte':bull?'Bull':'Rest')+'</b></div>':'';
@@ -4037,47 +4229,45 @@ function refresh(){
    return '<span class="'+(current?'nextshot':'')+'">'+(d?.label||'<i></i>')+'</span>'
   }).join('');
   return `<section class="score ${now?'active':''}" style="--c:${q.color}">
-    <div class="name">${q.bot?icon('bot'):slots[i]!==null?icon('pad'):''}<strong>${esc(q.name)}</strong></div>
+    <div class="name">${q.bot?icon('bot'):slots[i]!==null?icon('pad'):''}<strong>${esc(q.name)}</strong>${warmup?'<small class="warm-count">'+warmup+'</small>':''}</div>
     ${multi(g)?(sets?'<span class="tally sets-count"><small>S</small>'+s.sets[i]+'</span>':'')+'<span class="tally legs-count"><small>L</small>'+s.legs[i]+'</span>':''}
     <div class="num ${bull?'distance':''}">${num}</div>
-    ${bull?'<div class="shots bulltxt">'+(g.bull[i]!=null?(officialBull(g)?'Bull-Wert':'Abstand'):now?'Am Wurf':'Wartet')+'</div>':marks||'<div class="shots">'+shots+'</div>'}
+    ${bull?'<div class="shots bulltxt">'+(g.bull[i]!=null?(officialBull(g)?'Bull-Wert':'Abstand'):now?'Am Wurf':'Wartet')+'</div>':marks||(now&&finish)||'<div class="shots">'+shots+'</div>'}
    </section>`;
  }).join('');
- const route=bull||practice||cricket||p.bot?null:checkout(p.left,3-g.visit.length,g.double);
- const checkoutType=legOutcome(s,g.turn);
- const label=checkoutType==='set'?'Satzdart':checkoutType==='match'?'Matchdart':'Legdart';
- const pressing=route?.length===1;
  const round=sets?'Satz '+gameNumber(s)+' · Leg '+legNumber(s):multi(g)?'Leg '+legNumber(s):'Runde '+g.round;
- const won=g.action==='win';
- const title=won?({leg:'Leg',set:'Satz',match:'Match'})[g.winKind]+' gewonnen':bull?'Ausbullen':pressing?label:route?'Checkout':g.warmup?'Einwerfen':practice?'Training':round;
- const tip=won?esc(p.name):bull?(p.bot?'Bull':officialBull(g)?'50 oder 25':'Ziel aufs Bull'):route?route.join(' › '):g.warmup?'Dart '+Math.min(9,p.throws+(g.wait?0:1))+' / 9':'Pfeil '+Math.min(3,g.visit.length+(g.wait?0:1))+' / 3';
- const pads=slots[g.turn]!==null;
- let instruction=pads?'Bei Grün A / ✕ drücken.':matchMedia('(pointer:coarse)').matches?'Bei Grün auf „Werfen“ tippen.':'Bei Grün klicken oder Leertaste.';
- if(g.technique==='precision')instruction=g.locked==null?'1. Richtung bei Grün fixieren.':'2. Höhe bei Grün bestätigen.';
- if(practice&&g.wait&&g.visit.length)instruction=practiceFeedback(g.visit.at(-1));
- if(g.action==='rethrow')instruction='Dein Dart muss stecken bleiben.';
- if(won)instruction=visitFacts(g);
- const botHint=p.bot?esc(p.name.split(' ')[0])+(g.wait?' hat geworfen.':' zielt auf '+g.plan.target+'.'):'';
- $('throw').disabled=!!(p.bot||g.flight||g.wait);
+ const caption=$('instruction');
+ if(practice)caption.textContent=g.wait&&g.visit.length?practiceFeedback(g.visit.at(-1)):'';
+ else if(g.action==='rethrow')caption.textContent='Dein Dart muss stecken bleiben.';
+ else if(!caption.querySelector('.caller-note'))caption.textContent='';
+ const b=$('throw');
+ b.disabled=!!(p.bot||g.flight||g.wait);
+ const precise=g.technique==='precision';
+ b.setAttribute('aria-label',precise?(g.locked==null?'Richtung bei Grün fixieren':'Höhe bei Grün bestätigen und werfen'):'Bei Grün werfen');
  document.body.classList.toggle('ai-turn',!!p.bot);
- $('info').innerHTML=`<div class="meta${pressing?' danger':''}"><span class="label">${title}</span><span id="tip">${tip}</span></div>
-   <h3 id="turnname" style="--c:${p.color}">${esc(p.name)}</h3>
-   <div id="instruction" aria-live="polite">${p.bot&&!won?botHint:instruction}</div>`;
- $('power').setAttribute('aria-live','polite');
  document.body.style.setProperty('--active',p.color);
- if(g.cupMatch||multi(g)){
+ if(g.warmup){
+  $('headlabel').textContent='Einwerfen · Dart '+warmup;
+ }else if(g.cupMatch||multi(g)){
   const name=g.world?'WM · '+roundTitle(cup):g.cupMatch?'Cup · '+roundTitle(cup):g.mode;
   const state=bull?'Ausbullen':g.winKind?g.winKind==='match'?'Match beendet':g.winKind==='set'?'Satz entschieden':'Leg entschieden':round;
   $('headlabel').textContent=name+' / '+state;
  }
 }
+// Two slow, non-synchronised motions in millimetres. The sight, touch
+// magnifier and dart all read exactly this point, including between frames.
 function cursor(){
- const {x,y}=game.aim;
- return {x,y};
+ const g=game,{x,y}=g.aim;
+ if(owner().bot)return {x,y};
+ if(g.released)return {...g.released};
+ const t=g.swayTime*.001;
+ const dx=pref.sway?3.1*Math.sin(2.81*t)+1.4*Math.sin(4.6*t):0;
+ const dy=pref.sway?3.5*Math.sin(2.04*t)-1.2*Math.sin(4.15*t):0;
+ return {x:g.lockedX??x+dx,y:y+dy};
 }
 function drawReticle(){
  const el=$('reticle');
- // The stationary marker stays on screen through impact. Clear the centre
+ // The timing marker freezes through impact. Clear the centre
  // immediately so it never hides the dart as it lands.
  if(game.finished||owner().bot&&(game.flight||game.wait)){el.style.visibility='hidden';return}
  const a=cursor();
@@ -4085,7 +4275,8 @@ function drawReticle(){
  // reticle width in WebKit can displace the visible target by several pixels.
  el.style.transform='translate3d('+a.x/4.6+'%,'+a.y/4.6+'%,0)';
  if(!owner().bot){
-  el.classList.toggle('arc-right',a.x<-100);
+  if(a.x< -100)el.classList.add('arc-right');
+  else if(a.x> -88)el.classList.remove('arc-right');
   // Avoid flipping the scale back and forth during tiny manual corrections.
   if(a.y<game.arcLimit)el.classList.add('below');
   else if(a.y>game.arcLimit+18)el.classList.remove('below');
@@ -4099,14 +4290,11 @@ function aimBy(dx,dy){
 function resetMeter(){
  const sight=$('reticle');
  sight.classList.remove('below','stopped');
+ sight.removeAttribute('data-result');
+ $('throw').textContent='Werfen';
+ if(owner().bot)sight.removeAttribute('data-zone');
+ else meter(0);
  setAxis();
- $('power').textContent=owner().bot?'Zielen':'Timing';
- $('power').removeAttribute('data-zone');
- $('throw').textContent=owner().bot?owner().name.split(' ')[0]+' am Zug':'Werfen';
- if(owner().bot){
-  sight.removeAttribute('data-zone');
-  $('bar').style.left='0%';
- }else {meter(0);setAxis()}
 }
 function grade(v){
  if(v>=perfect[0]&&v<=perfect[1])return 'green';
@@ -4118,7 +4306,6 @@ function meter(v){
  game.marker=v;
  if(sight.dataset.zone!==zone)sight.dataset.zone=zone;
  $('releaseTick').setAttribute('transform','rotate('+arcAngle(v)+')');
- $('bar').style.left=100*v+'%';
 }
 function power(){
  const t=(game.clock-game.sweepStart)%(2*sweepMs);
@@ -4127,22 +4314,18 @@ function power(){
 function setAxis(){
  const g=game,precise=g.technique==='precision'&&!owner().bot,vertical=precise&&g.locked!=null;
  $('reticle').classList.toggle('vertical',vertical);
- $('meter').classList.toggle('vertical',vertical);
  $('unlock').hidden=!vertical||!!(g.flight||g.wait);
  if(!precise||g.flight||g.wait)return;
- $('power').textContent=vertical?'2 · Höhe':'1 · Richtung';
  if(vertical){
   const quality=grade(g.locked);
-  $('power').dataset.zone=quality;
   $('fixed-axis').style.setProperty('--locked','var(--'+quality+')');
   $('fixed-axis').innerHTML=quality==='green'?icon('ok'):icon(g.locked<.5?'back':'next');
  }
- else $('power').removeAttribute('data-zone');
  $('throw').textContent=vertical?'Werfen':'Fixieren';
 }
 function unlockAim(){
  if(!canAim()||game.locked==null)return;
- game.locked=null;game.sweepStart=game.clock;game.pull=null;
+ game.locked=null;game.lockedX=null;game.sweepStart=game.clock;game.pull=null;
  meter(0);setAxis();refresh();
 }
 function stopAndThrow(side=0){
@@ -4150,7 +4333,7 @@ function stopAndThrow(side=0){
  const g=game,v=g.marker;
  enableAudio();
  if(g.technique==='precision'&&g.locked==null){
-  g.locked=v;g.sweepStart=g.clock;g.pull=null;aiming=null;
+  g.lockedX=cursor().x;g.locked=v;g.sweepStart=g.clock;g.pull=null;aiming=null;
   meter(0);setAxis();refresh();
   sound('wire',.22,1.65);
   return;
@@ -4167,7 +4350,7 @@ function shoot(v,side=0){
  const a=cursor(),axis=g.locked;
  const dx=axis==null?side*Math.abs(offset(v))*.42:offset(axis),dy=-offset(v);
  const dart=hit(a.x+dx,a.y+dy);
- dart.at=a;
+ dart.at=a;g.released=a;
  // Never award a perfect two-axis throw for correcting just one direction.
  dart.zone=grade(axis==null||Math.abs(v-.5)>=Math.abs(axis-.5)?v:axis);
  dart.horizontal=axis;dart.vertical=v;
@@ -4181,14 +4364,11 @@ function launchDart(dart,v,side){
  g.pull=null;g.flight={dart,t:g.clock,duration:slow?690:305,slow};
  $('throw').disabled=true;$('unlock').hidden=true;
  dart.color=owner().color;dart.angle=[-.64,-.24,-1.06][dart.index]+side*.12;
- if(owner().bot){
-  $('throw').textContent=owner().name.split(' ')[0]+' wirft';$('power').textContent='Wurf';
-  $('instruction').textContent=owner().name.split(' ')[0]+' wirft auf '+g.plan.target+'.';
- }else{
+ if(!owner().bot){
+  showFinish(null);
   meter(v);
   $('reticle').classList.add('stopped');
-  $('power').dataset.zone=dart.zone;
-  $('power').textContent=({green:'Perfekt',yellow:'Okay',red:'Schlecht'})[dart.zone];
+  $('reticle').dataset.result=dart.zone;
   $('throw').textContent='Gestoppt';
  }
  if(slow){
@@ -4281,6 +4461,7 @@ function tick(dt){
  if(dialog==='replay'){tickReplay(dt);return}
  if(!active())return;
  const g=game;
+ if(canAim())g.swayTime+=dt;
  if(owner().bot&&g.action!=='win')dt*=[1,2,3].includes(pref.aiSpeed)?pref.aiSpeed:1;
  g.clock+=dt;
  if(g.wait>0){
@@ -4314,7 +4495,7 @@ function bindPointer(){
   game.aim.x=460*((e.clientX-r.left)/r.width-.5);
   game.aim.y=460*((e.clientY-r.top)/r.height-.5);
   aimBy(0,0);
-  drawReticle();
+  drawReticle();aimLens();
  }
  board.onpointerdown=e=>{if(canAim()&&game.locked==null){e.preventDefault();game.touchAim=e.pointerType!=='mouse';aiming=e.pointerId;board.setPointerCapture(e.pointerId);point(e)}};
  board.onpointermove=point;
