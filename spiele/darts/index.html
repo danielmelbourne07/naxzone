@@ -216,7 +216,9 @@ body.play{--head:clamp(48px,9dvh,94px);--foot:0px;--edge:max(2.5vw,env(safe-area
 #reticle svg{position:absolute;inset:0;margin:auto}
 #reticle .sight{width:max(20px,6.522%);height:max(20px,6.522%)}
 #releaseArc{width:max(86px,18.13%);height:max(86px,18.13%);visibility:hidden}
-#reticle.below #releaseArc{transform:scaleY(-1)}
+/* Mirror only the vertical axis. The sweep still starts on the left.
+   The precision shot's second, vertical pass has its own rotation. */
+#releaseArc .timing-band,#lens-arc .timing-band{transform:var(--lower-arc,scaleY(-1))}
 #reticle[data-zone] #releaseArc{visibility:inherit}
 #reticle[data-zone=red]{--zone:var(--red)}
 #reticle[data-zone=yellow]{--zone:var(--yellow)}
@@ -489,7 +491,7 @@ body:not(.play) #arena{filter:brightness(.89)}
 .tabs{display:flex;gap:5px;margin:18px auto 0}
 .tabs .chip{flex:1;padding-inline:6px}
 .rules-note{font-weight:700;color:var(--gold);padding:15px 0;border-bottom:1px solid var(--line)}
-.guide-arc{width:138px;height:72px;overflow:hidden;margin:20px auto 0}
+.guide-arc{width:138px;height:72px;overflow:hidden;margin:20px auto 0;transform:scaleY(-1)}
 .guide-arc .demo-arc{width:138px;height:auto}
 .guide-arc .demo-tick{animation:demotick .75s linear infinite alternate}
 @keyframes demotick{from{transform:rotate(-72deg)}to{transform:rotate(72deg)}}
@@ -872,8 +874,8 @@ p.wm-hint{font-size:clamp(14px,1.15vw,17px);line-height:1.4;margin-top:12px;min-
 .sets-count{grid-column:2}
 .legs-count{grid-column:-3/-2}
 .wm-game .score-head span{color:var(--gold)}
-#reticle.vertical #releaseArc{transform:rotate(-90deg)}
-#reticle.vertical.arc-right #releaseArc{transform:scaleX(-1) rotate(-90deg)}
+#reticle.vertical .timing-band,#lens.vertical .timing-band{transform:rotate(-90deg)}
+#reticle.vertical.arc-right .timing-band,#lens.vertical.arc-right .timing-band{transform:scaleX(-1) rotate(-90deg)}
 #unlock{position:absolute;right:var(--edge);top:calc(var(--head) + 6px);background:#09192fea;border:1px solid #8eb5e5b3;border-radius:6px;gap:6px;min-height:39px;padding:4px 12px;font-size:clamp(14px,1.14vw,20px)}
 #unlock svg{width:1.05em}
 #call{max-width:41vw}
@@ -2268,7 +2270,7 @@ function help(tab='aim'){
  let content='';
  if(tab==='aim'){
   content='<div class="guide-arc">'+timingArc().replaceAll('id="releaseArc"','class="demo-arc"').replaceAll('id="releaseTick"','class="demo-tick"')+'</div>'+
-   '<p><b>Klassisch</b><br>Das Fadenkreuz pendelt leicht. Drücke bei Grün, wenn der Mittelpunkt auf deinem Ziel liegt. In den Einstellungen kannst du es auf „Ruhig“ stellen.</p>'+
+   '<p><b>Klassisch</b><br>Der weiße Pfeil läuft unter dem Fadenkreuz. Drücke bei Grün, wenn die Mitte des Fadenkreuzes auf deinem Ziel liegt. In den Einstellungen kannst du es auf „Ruhig“ stellen.</p>'+
    '<p><b>Präzision</b><br>Drücke zweimal. Beim ersten Druck legst du die Richtung fest. Ein grüner Haken bestätigt die Mitte. Ein kleiner Pfeil zeigt an, ob der Dart nach links oder rechts abweicht. Mit „Neu zielen“, B / Kreis oder der Rücktaste kannst du die erste Eingabe zurücknehmen. Der zweite Druck bestimmt die Höhe am seitlichen Bogen.</p>'+
    '<p><b>Grün</b> trifft genau. <b>Gelb</b> streut leicht, <b>Rot</b> deutlich. Die Position zur Mitte bestimmt die Richtung. Sobald du mit deinen übrigen Darts ausmachen kannst, zeigt die Punktetafel in Gold, was du treffen musst.</p>';
  }else if(tab==='controls'){
@@ -4012,8 +4014,8 @@ function aimLens(){
  }else lens.classList.remove('left');
  $('lens-board').style.transform='translate3d('+(-50-x/4.6)+'%,'+(-50-y/4.6)+'%,0)';
  lens.style.color='var(--'+grade(g.marker)+')';
- const arc=$('lens-arc');
- arc.style.transform=g.locked!=null?(view.classList.contains('arc-right')?'scaleX(-1) ':'')+'rotate(-90deg)':view.classList.contains('below')?'scaleY(-1)':'none';
+ lens.classList.toggle('vertical',g.locked!=null);
+ lens.classList.toggle('arc-right',view.classList.contains('arc-right'));
  $('lens-tick').setAttribute('transform','rotate('+arcAngle(g.marker)+')');
  const mark=$('lens-mark');mark.hidden=g.locked==null;
  if(g.locked!=null){
@@ -4038,24 +4040,31 @@ function timingArc(){
  };
  const path=(from,to)=>'M'+pt(from)+' A39 39 0 0 1 '+pt(to);
  return `<svg id="releaseArc" viewBox="-50 -50 100 100" fill="none">
+  <g class="timing-band">
    <path d="${path(0,1)}" stroke="#040c19" stroke-width="13" stroke-linecap="round"/>
    ${bands.map(({start,end,zone})=>'<path d="'+path(start,end)+'" stroke="var(--'+zone+')" stroke-width="8"/>').join('')}
    <g id="releaseTick" stroke-linejoin="round">
     <path d="M-1.8 -47H1.8V-35H5.6L0 -27L-5.6 -35H-1.8Z" fill="#fff" stroke="#020b18" stroke-width="3" paint-order="stroke"/>
    </g>
-  </svg>`;
+  </g>
+ </svg>`;
 }
-// Cache the free space above the board, including portrait scores and the
-// header. During a throw the animation reads only board coordinates.
+// Measure once on resize, not on each animation frame. The arc stays
+// below the sight, even at double 3 on a short landscape display.
 function measureSight(){
  const table=$('table');
  if(!table||!game)return;
  const board=table.getBoundingClientRect(),scores=$('scores').getBoundingClientRect();
  const ceiling=Math.max(document.querySelector('header').getBoundingClientRect().bottom,
   scores.bottom<=board.top+board.height/2?scores.bottom:0);
- const radius=$('releaseArc').getBoundingClientRect().width/2;
- // Leave the top numbers readable when aiming at double 20, 5 or 1.
- game.arcLimit=Math.max(-145,460*((ceiling+radius+4-board.top)/board.height-.5));
+ const cx=board.left+board.width/2,cy=board.top+board.height/2;
+ const mm=460/board.width;
+ game.arcRoom={
+  radius:$('releaseArc').clientWidth/2*mm,
+  bottom:($('throw').getBoundingClientRect().top-cy-4)*mm,
+  right:(scores.right-cx+4)*mm,
+  top:scores.bottom>cy?(scores.top-cy-4)*mm:Infinity
+ };
  fitLens(board,ceiling);
 }
 const sightSize=new ResizeObserver(measureSight);
@@ -4277,9 +4286,15 @@ function drawReticle(){
  if(!owner().bot){
   if(a.x< -100)el.classList.add('arc-right');
   else if(a.x> -88)el.classList.remove('arc-right');
-  // Avoid flipping the scale back and forth during tiny manual corrections.
-  if(a.y<game.arcLimit)el.classList.add('below');
-  else if(a.y>game.arcLimit+18)el.classList.remove('below');
+  // Compress only the depth by the throw button. At the scoreboard's
+  // corner we may also need to narrow the arc. Never shift the aim point.
+  const room=game.arcRoom;
+  if(room?.radius){
+   const width=clamp(Math.max(a.x-room.right,room.top-a.y)/room.radius,.35,1);
+   const depth=clamp((room.bottom-a.y)/room.radius,.35,width);
+   const fit=depth===1?'':'scale('+width+',-'+depth+')';
+   if(game.arcFit!==fit){el.style.setProperty('--lower-arc',fit);game.arcFit=fit}
+  }
  }
  el.style.visibility='visible';
 }
@@ -4289,7 +4304,7 @@ function aimBy(dx,dy){
 }
 function resetMeter(){
  const sight=$('reticle');
- sight.classList.remove('below','stopped');
+ sight.classList.remove('stopped');
  sight.removeAttribute('data-result');
  $('throw').textContent='Werfen';
  if(owner().bot)sight.removeAttribute('data-zone');
