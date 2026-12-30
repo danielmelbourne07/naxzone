@@ -1,4 +1,5 @@
 import { projectUrl, publishableKey, teamMailOnly } from './config.js'
+import { workspace } from './workspace.js'
 
 // Keine Kontooberfläche ohne gültige öffentliche Projektkonfiguration.
 if (/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(projectUrl) &&
@@ -19,7 +20,7 @@ if (/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(projectUrl) &&
 async function setup(auth) {
   const css = document.createElement('link')
   css.rel = 'stylesheet'
-  css.href = new URL('./login.css', import.meta.url)
+  css.href = new URL('./login.css?v=private1', import.meta.url)
   document.head.append(css)
   const entry = document.querySelector('#nax-login')
   const trigger = document.querySelector('#account-button')
@@ -47,10 +48,15 @@ async function setup(auth) {
   let user = null
   let mode
   let busy = false
+  const privateArea=workspace(auth,{login:entry,profile:dialog,trigger,changed(available){
+    const link=dialog.querySelector('[data-to="private"]')
+    if(link) link.hidden=!available
+  }})
   const nameOf = u => typeof u?.user_metadata?.display_name === 'string' ?
     u.user_metadata.display_name.slice(0,24) : ''
   const avatarOf = u => avatars.includes(u?.user_metadata?.avatar) ? u.user_metadata.avatar : avatars[0]
   function update(u) {
+    privateArea.identify(u)
     user = u
     entry.querySelector('span').textContent = u ? (nameOf(u) || 'Mein Profil') : 'Anmelden'
     trigger.classList.toggle('signed',!!u)
@@ -80,10 +86,12 @@ async function setup(auth) {
         ${login ? option('forgot','Passwort vergessen?','forgot') : ''}
         <p role="alert"></p>
         ${actions[mode] ? '<button type="submit" class="pill">'+actions[mode]+'</button>' : ''}
+        ${profile ? option('private','Mein Bereich','private') : ''}
         ${login ? option('signup','Konto erstellen') : profile ? option('logout','Abmelden') :
           mode==='reset' ? '' : option('login','Zur Anmeldung')}
       </form>`
     const form = dialog.querySelector('form')
+    if(profile) form.querySelector('[data-to="private"]').hidden=!privateArea.available
     if(teamMailOnly && (register || mode==='forgot')) {
       const info = document.createElement('p')
       info.textContent = 'Testphase · Nur das NAX-Team kann momentan E-Mails erhalten. Kostenlose Spiele funktionieren auch ohne Konto.'
@@ -146,11 +154,12 @@ async function setup(auth) {
     }
   }
   dialog.addEventListener('cancel',e=>{ if (busy) e.preventDefault() })
-  dialog.onclose = () => { if(!dialog.open) {dialog.replaceChildren(); trigger.focus({preventScroll:true})} }
+  dialog.onclose = () => { if(!dialog.open) {dialog.replaceChildren(); if(!document.querySelector('#nax-space[open]')) trigger.focus({preventScroll:true})} }
   dialog.onclick = event => {
     const to = event.target.closest('[data-to]')?.dataset.to
     if(!to || busy) return
     if(to==='close') dialog.close()
+    else if(to==='private') privateArea.open()
     else if(to==='logout') run('logout')
     else show(to,'',dialog.querySelector('[name=email]')?.value)
   }
@@ -164,10 +173,11 @@ async function setup(auth) {
     if(dialog.open && !busy && prior !== user?.id && event!=='INITIAL_SESSION') dialog.close()
   })
   const directLogin = location.hash==='#login'
+  const privateLogin = ['#privat','#einrichten'].includes(location.hash)
   const params = new URLSearchParams(location.search)
   const code = params.get('code')
   const linkError = params.has('error_description') || new URLSearchParams(location.hash.slice(1)).has('error_description')
-  if(code || linkError || location.hash==='#login') {
+  if(code || linkError || directLogin || privateLogin) {
     history.replaceState(null,'',location.pathname)
   }
   const {data} = await auth.getSession()
@@ -184,6 +194,6 @@ async function setup(auth) {
     } catch {
       show(user?'profile':'login','Link abgelaufen oder in einem anderen Browser geöffnet. Melde dich an oder fordere einen neuen Link an.')
     }
-  } else if(directLogin) entry.click()
+  } else if(directLogin||(privateLogin&&!user)) entry.click()
   window.addEventListener('hashchange',()=>{if(location.hash==='#login') entry.click()})
 }
