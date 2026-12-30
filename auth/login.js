@@ -1,5 +1,5 @@
 import { projectUrl, publishableKey, teamMailOnly } from './config.js'
-import { workspace } from './workspace.js'
+import { workspace } from './workspace.js?v=2'
 
 // Keine Kontooberfläche ohne gültige öffentliche Projektkonfiguration.
 if (/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(projectUrl) &&
@@ -20,7 +20,7 @@ if (/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(projectUrl) &&
 async function setup(auth) {
   const css = document.createElement('link')
   css.rel = 'stylesheet'
-  css.href = new URL('./login.css?v=private1', import.meta.url)
+  css.href = new URL('./login.css?v=private2', import.meta.url)
   document.head.append(css)
   const entry = document.querySelector('#nax-login')
   const trigger = document.querySelector('#account-button')

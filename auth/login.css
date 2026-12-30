@@ -63,9 +63,37 @@
 #nax-space header [data-leave] {display:flex;align-items:center;gap:9px;width:auto;color:#eee}
 #nax-space [data-leave] span {font:22px system-ui}
 #nax-space [data-leave]:hover {color:#73ebff}
-.nax-empty {flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 16px clamp(58px,15vh,138px);background:radial-gradient(ellipse 230px 148px at calc(50% - 70px) calc(50% - 90px),#03233388,transparent),radial-gradient(ellipse 210px 166px at calc(50% + 70px) calc(50% - 102px),#260c3d8a,transparent)}
-.nax-lock {width:86px;height:86px;display:grid;place-items:center;border-radius:26px;border:1px solid transparent;background:linear-gradient(155deg,#151821,#07070a 72%) padding-box,var(--line) border-box;box-shadow:-8px 0 21px #0de1fb13,8px 0 22px #e422ed15}
-.nax-lock svg {fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;width:39px;height:39px}
-.nax-empty h1 {margin:27px 0 0;font-size:clamp(35px,5.4vw,62px);letter-spacing:-.052em;line-height:1.06}
-#nax-space .nax-empty p {color:#c4c4cd;margin:12px 0 0;letter-spacing:-.03em;font-size:clamp(17px,2.1vw,22px);font-weight:400}
-@media(max-height:465px){.nax-lock{width:62px;height:62px;border-radius:18px}.nax-lock svg{width:30px;height:30px}.nax-empty{padding:10px 16px 42px}.nax-empty h1{margin-top:17px}}
+#nax-space .private-room {
+  display:flex;flex:1;flex-direction:column;overflow:auto;
+  background:radial-gradient(ellipse at 15% 25%,#09252f77,transparent 47%),
+    radial-gradient(ellipse at 85% 75%,#27103077,transparent 46%),#060608
+}
+#nax-space .private-frame {border:0;width:100%;height:100%;flex:1;min-height:0;background:#121417}
+.private-room header {border-bottom:1px solid #ffffff12}
+.private-room header strong::after {content:"";display:block;background:var(--line);height:2px}
+.private-hub {margin:auto;width:min(730px,91vw);padding:48px 0 clamp(50px,13vh,142px)}
+.private-badge {display:flex;align-items:center;gap:7px;color:#92eaff;font-size:14px;font-weight:620}
+.private-badge svg {fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;width:17px;height:17px}
+.private-hub h1 {font-size:clamp(36px,5.5vw,64px);letter-spacing:-.06em;line-height:1.1;margin:14px 0 38px}
+.private-list {display:grid;gap:16px}
+#nax-space .private-item {
+  display:flex;text-align:left;align-items:center;gap:clamp(14px,2vw,24px);padding:clamp(17px,3vw,31px);
+  border-radius:22px;background:linear-gradient(115deg,#18191f,#111115);border:1px solid #373740;
+  box-shadow:0 12px 40px #0004;transition:border-color .2s,transform .2s
+}
+#nax-space .private-item:hover {border-color:#83dcef99;transform:translateY(-2px)}
+#nax-space .private-item[aria-busy] {opacity:.6}
+.private-item .private-symbol {background:#f8b45313;border:1px solid #f8b45325;border-radius:17px;padding:18px;flex:none;color:#f8b453}
+.private-symbol svg {width:35px;display:block}
+.private-item strong {font-size:clamp(21px,3vw,28px);letter-spacing:-.045em;line-height:1.2}
+.private-item small {font-size:15px;color:#c4c4cd;display:block;margin-top:7px;line-height:1.55;font-weight:450}
+.private-item .launch-text {display:flex;align-items:center;gap:8px;white-space:nowrap;color:#8ee8ff;margin-left:auto;font-weight:600}
+#nax-space .private-hub p {color:#aaaab5;font-size:14px;line-height:1.5;margin:18px 0 0}
+#nax-space [data-reload] {color:#99ebff;margin-top:14px}
+@media(max-width:580px){
+  .private-hub h1 {margin-bottom:26px}
+  #nax-space .private-item {display:grid;grid-template-columns:auto 1fr}
+  .private-item .private-symbol {padding:11px;align-self:start}
+  .private-symbol svg {width:26px}
+  .private-item .launch-text {grid-column:2;margin:0}
+}

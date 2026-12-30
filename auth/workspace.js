@@ -1,3 +1,4 @@
+import {fillApps} from './private-apps.js?v=2'
 import {projectUrl,publishableKey} from './config.js'
 
 // NAX may show this entry only after a live, row-authorized read.
@@ -45,7 +46,10 @@ export function workspace(auth,{login,profile,trigger,changed}){
     layer.remove()
     if(!profile.open)trigger.focus({preventScroll:true})
   }
-  layer.oncancel=e=>{e.preventDefault();close()}
+  layer.oncancel=e=>{
+    e.preventDefault()
+    if(!layer.querySelector('.private-frame'))close()
+  }
   function show(screen,markup){
     if(profile.open)profile.close()
     layer.className='mode-'+screen
@@ -58,15 +62,25 @@ export function workspace(auth,{login,profile,trigger,changed}){
   }
   function showRoom(title){
     clearSetup()
-    show('area','<header><strong>NAX</strong><button data-leave><span aria-hidden="true">←</span> Zurück zu NAX</button></header>'+
-      '<div class="nax-empty"><div class="nax-lock">'+lock+'</div><h1 id="nax-heading"></h1><p>Nur du hast Zugriff.</p></div>')
+    const account=user.id
+    show('area','<div class="private-room"><header><strong>NAX</strong><button data-leave><span aria-hidden="true">←</span> Zurück zu NAX</button></header>'+
+      '<div class="private-hub"><div class="private-badge">'+lock+'Nur für dich</div><h1 id="nax-heading"></h1>'+
+      '<div class="private-list"></div><p role="status">Anwendungen werden geladen …</p>'+
+      '<button data-reload hidden>Erneut versuchen</button></div></div>')
     layer.querySelector('h1').textContent=title
+    layer.querySelector('[data-reload]').onclick=()=>check('open')
+    fillApps({
+      room:layer.querySelector('.private-room'), account,
+      read:path=>request(account,path),
+      leave:()=>check('open'),
+      denied:()=>{displayEntry(false);close()}
+    })
   }
   async function request(uid,path,activation){
     const {data:{session},error}=await auth.getSession()
     if(error||!session||session.user.id!==uid||user?.id!==uid)throw Error('session')
     const controller=new AbortController()
-    const stop=setTimeout(()=>controller.abort(),15000)
+    const stop=setTimeout(()=>controller.abort(),path.includes('package_gzip')?60000:15000)
     try{
       const response=await fetch(projectUrl+'/rest/v1/'+path,{
         cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
@@ -120,10 +134,10 @@ export function workspace(auth,{login,profile,trigger,changed}){
       '<button class="pill">Erneut versuchen</button><button data-leave>Zurück zu NAX</button>')
     layer.querySelector('.pill').onclick=()=>check(action)
   }
-  async function check(action=''){
+  async function check(action='',background=false){
     if(!user)return
     const uid=user.id,n=++attempt
-    if(view==='area')layer.classList.add('shield')
+    if(view==='area'&&!background)layer.classList.add('shield')
     try{
       const result=await request(uid,'nax_private_area?select=title&limit=1')
       if(n!==attempt||uid!==user?.id)return
@@ -131,7 +145,8 @@ export function workspace(auth,{login,profile,trigger,changed}){
       displayEntry(!!title)
       if(action)intent=''
       if(title){
-        if(action||view==='area')showRoom(title)
+        if(action)showRoom(title)
+        else if(view==='area'&&!document.hidden)layer.classList.remove('shield')
       }else if(action==='setup')setup(uid)
       else if(layer.open)close()
     }catch(error){
@@ -170,5 +185,9 @@ export function workspace(auth,{login,profile,trigger,changed}){
     if(document.hidden&&view==='area')layer.classList.add('shield')
     else if(!document.hidden&&user&&(!view||view==='area'))check(intent)
   })
+  // Revalidate even when a tab stays in the foreground for a long session.
+  setInterval(()=>{
+    if(!document.hidden&&view==='area'&&user&&!layer.classList.contains('shield'))check('',true)
+  },60000)
   return {identify,open:()=>check('open'),get available(){return available}}
 }
